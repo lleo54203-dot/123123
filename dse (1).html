@@ -1,0 +1,1886 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="DSE 场景词表与《词根词缀完全手册》融合互动学习室：左/中/右三色拆词、间隔复习、破词挑战与写作口语练习。">
+<meta name="theme-color" content="#163f34">
+<title>DSE 词汇练习室 · 词根词缀版</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f5f6f0; --white:#fff; --ink:#172a22; --muted:#52645a;
+  --line:#dce3d9; --forest:#163f34; --forest-dark:#103126; --green:#245c49;
+  --lime:#e4ef9c; --lime-ink:#223017; --mint:#eaf3e9; --amber:#fff2d3; --red:#872d2a;
+  /* 左/中/右 三色拆词积木 */
+  --pre-bg:#eef2ff; --pre-bd:#c7d2fe; --pre-ink:#3730a3;
+  --root-bg:#fef3c7; --root-bd:#fcd34d; --root-ink:#92400e;
+  --suf-bg:#ecfdf5; --suf-bd:#a7f3d0; --suf-ink:#065f46;
+  --radius:18px; --shadow:0 8px 24px #163f340a;
+  --bottom-nav-h:66px;
+}
+*,*::before,*::after { box-sizing:border-box }
+html { -webkit-text-size-adjust:100% }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+button,input,textarea,select { font:inherit; color:inherit }
+button { cursor:pointer }
+a { color:inherit; text-decoration:none }
+a,button,input,textarea,select { -webkit-tap-highlight-color:transparent }
+:focus-visible { outline:3px solid #60895b; outline-offset:2px }
+[hidden] { display:none!important }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(1.6rem,4.2vw,2.55rem); letter-spacing:-.045em; line-height:1.2 }
+h2 { font-size:1.22rem; letter-spacing:-.02em; line-height:1.35 }
+h3 { font-size:1rem; line-height:1.45 }
+small,.small { font-size:.84rem }
+.muted { color:var(--muted) }
+svg { width:1.15rem; height:1.15rem; vertical-align:middle; flex:none }
+.skip { position:fixed; z-index:50; top:8px; left:8px; padding:.5rem 1rem; background:#fff; border-radius:8px; transform:translateY(-150%) }
+.skip:focus { transform:none }
+
+/* 桌面端侧栏与主工作区 */
+.shell { display:grid; grid-template-columns:236px minmax(0,1fr); min-height:100vh }
+.sidebar {
+  position:sticky; top:0; height:100dvh; display:flex; flex-direction:column;
+  background:#fbfcf8; border-right:1px solid var(--line); padding:26px 16px 20px;
+}
+.brand { display:flex; align-items:center; gap:11px; margin:1px 8px 32px; line-height:1.35; width:max-content }
+.brand-icon { display:grid; place-items:center; width:40px; height:40px; color:var(--lime); background:var(--forest); border-radius:12px }
+.brand-icon svg { width:24px; height:24px }
+.brand b,.brand small { display:block }
+.brand b { font-size:1rem; letter-spacing:.02em }
+.brand small { margin-top:2px; color:var(--muted); font:700 .6rem system-ui,sans-serif; letter-spacing:.13em }
+.nav-label { margin:0 12px 8px; color:var(--muted); font-size:.78rem }
+nav { display:grid; gap:5px }
+.nav-link {
+  display:flex; align-items:center; gap:12px; min-height:44px; padding:8px 12px;
+  border-radius:11px; color:#394f43; font-size:.93rem; transition:background 140ms ease,color 140ms ease;
+}
+.nav-link:hover,.nav-link[aria-current="page"] { color:var(--forest-dark); background:#e8eee2 }
+.nav-link[aria-current="page"] { font-weight:750 }
+.sidebar-bottom { margin-top:auto; border-top:1px solid var(--line); padding:16px 8px 0 }
+.sidebar-bottom p { font-size:.75rem; color:var(--muted); margin-top:8px }
+.mini-meta { font-size:.78rem; display:flex; justify-content:space-between; gap:6px; align-items:baseline }
+.meter { height:7px; border-radius:12px; background:#e1e9dd; overflow:hidden; margin-top:8px }
+.meter span { display:block; width:0; height:100%; background:#79a06d; transition:width 220ms ease }
+
+.workspace { min-width:0; display:flex; flex-direction:column }
+.topbar {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:14px clamp(18px,4vw,44px); min-height:60px; border-bottom:1px solid var(--line);
+  color:var(--muted); background:#fbfcf8; font-size:.87rem; position:sticky; top:0; z-index:10;
+}
+.topbar b { color:var(--ink); margin-left:8px }
+.top-mobile-brand { display:none; align-items:center; gap:8px; color:var(--ink); font-weight:750; font-size:.95rem }
+.top-mobile-brand .brand-icon { width:28px; height:28px; border-radius:8px }
+.top-mobile-brand .brand-icon svg { width:16px; height:16px }
+.top-date { white-space:nowrap }
+main { width:min(100%,1260px); margin:0 auto; padding:24px clamp(16px,4vw,44px) 52px; outline:none; flex:1 }
+
+/* 手机端底部固定导航栏 */
+.mobile-nav { display:none }
+
+/* 标题与 Hero 横幅 */
+.eyebrow { font-weight:750; color:var(--green); font-size:.82rem; letter-spacing:.05em; margin-bottom:6px }
+.page-head { margin-bottom:18px }
+.page-head p:last-child:not(.eyebrow) { color:var(--muted); margin-top:6px; font-size:.94rem }
+.hero {
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr); align-items:center; gap:14px;
+  position:relative; overflow:hidden; padding:30px clamp(20px,4vw,42px); border-radius:22px;
+  color:#f7fbf6; min-height:252px; background:radial-gradient(ellipse at 90% 0%,#285848 0%,var(--forest) 68%);
+  box-shadow:var(--shadow);
+}
+.hero .eyebrow { color:var(--lime); margin-bottom:10px; letter-spacing:.09em }
+.hero h1 { font-size:clamp(1.5rem,3.9vw,2.5rem) }
+.hero p:not(.eyebrow) { color:#d9e7dd; max-width:42ch; font-size:.95rem; margin:10px 0 18px }
+.hero-art { position:relative; display:grid; place-items:center; min-height:175px; align-self:stretch; isolation:isolate }
+.hero-art::before,.hero-art::after { content:""; position:absolute; inset:auto; width:235px; height:235px; border:1px solid #dceca82c; border-radius:100%; z-index:-2 }
+.hero-art::after { width:280px; height:280px; border-color:#dceca818 }
+.art-layer,.art-card { position:absolute; width:clamp(190px,20vw,252px); height:142px; border-radius:16px }
+.art-layer { background:#3e725b; border:1px solid #95ae95; transform:rotate(10deg) translate(14px,6px); z-index:-1 }
+.art-card { color:var(--forest-dark); background:var(--lime); border:1px solid #eff8ba; transform:rotate(-5deg); padding:15px 17px; box-shadow:0 14px 28px #08190f35; text-align:left }
+.art-card small { display:block; font:750 .65rem ui-monospace,monospace; letter-spacing:.12em; margin-bottom:14px }
+.art-word { font:700 clamp(1.3rem,2.4vw,1.95rem) Georgia,serif; letter-spacing:-.04em; white-space:nowrap }
+.art-word .p-pre { color:#3730a3 }
+.art-word .p-suf { color:#065f46 }
+.art-card em { font-size:.81rem; font-style:normal; display:block; border-top:1px solid #36543b45; margin-top:8px; padding-top:5px }
+
+/* 按钮与行布局 */
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.spread { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap }
+.btn {
+  border:1px solid transparent; display:inline-flex; flex:none; justify-content:center; align-items:center; gap:7px;
+  min-height:44px; padding:8px 15px; border-radius:11px; font-size:.92rem; font-weight:680; line-height:1.35;
+  text-align:center; transition:background 140ms ease,border-color 140ms ease,transform 80ms ease;
+}
+.btn:active { transform:scale(.98) }
+.btn.primary { background:var(--forest); color:#fff }
+.btn.primary:hover { background:#225642 }
+.btn.accent { background:var(--lime); color:var(--lime-ink) }
+.btn.accent:hover { background:#f0f8b7 }
+.btn.secondary { background:#fff; border-color:var(--line); color:var(--forest-dark) }
+.btn.secondary:hover { border-color:#9ab69a; background:#f6faf2 }
+.btn.quiet { background:var(--mint); color:var(--forest-dark) }
+.btn.quiet:hover { background:#dcebdd }
+.btn.lightline { color:#f5fbf2; border-color:#8dac9b; background:transparent }
+.btn.lightline:hover { background:#ffffff15 }
+.btn:disabled { cursor:default; opacity:.56 }
+.btn.icon { min-width:44px; padding:8px }
+.link { display:inline-flex; gap:5px; align-items:center; border:0; padding:4px 2px; background:transparent; color:var(--green); text-decoration:underline; text-underline-offset:4px; font-size:.88rem; font-weight:700 }
+
+/* 卡片与网格 */
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:15px 0 20px }
+.stat,.panel,.tile { padding:16px 18px; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow) }
+.stat { min-height:88px }
+.stat-label { color:var(--muted); font-size:.84rem }
+.stat b { display:inline-block; margin-top:4px; font-size:1.68rem; line-height:1.05; font-variant-numeric:tabular-nums; letter-spacing:-.05em }
+.stat small { color:var(--muted); margin-left:4px }
+.two { display:grid; grid-template-columns:1.1fr .9fr; gap:14px }
+.panel { padding:20px }
+.panel.inset { background:#fbfcf8; box-shadow:none }
+.panel + .panel.stack, .section { margin-top:18px }
+.subhead { margin:6px 0 14px; color:var(--muted); font-size:.92rem }
+.task { display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid #edf0ea; font-size:.9rem }
+.task:last-of-type { margin-bottom:12px }
+.task > span:last-child { margin-left:auto; font-weight:750; white-space:nowrap }
+.task-icon { display:inline-grid; place-items:center; background:var(--mint); color:var(--green); width:32px; height:32px; border-radius:9px }
+.task-icon svg { width:16px; height:16px }
+.schedule-row { display:grid; grid-template-columns:1fr auto; gap:8px; padding:9px 0; font-size:.9rem; border-bottom:1px solid #edf0ea }
+.tile-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:12px }
+.tile { display:block; min-width:0; transition:background 160ms ease,border-color 160ms ease }
+.tile:hover { background:#fbfdf8; border-color:#abc1aa }
+.tile h3 { overflow-wrap:anywhere }
+.tile p { color:var(--muted); font-size:.82rem; margin-top:3px }
+.tag { display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:7px; background:var(--mint); color:var(--forest-dark); font-size:.78rem; font-weight:650; white-space:nowrap }
+.tag.warn { background:var(--amber); color:#633e08 }
+.tag.neutral { background:#f0f1ed; color:#4b5c50 }
+.tag.has-parts { background:var(--pre-bg); color:var(--pre-ink) }
+.pill { color:var(--forest); border:1px solid var(--line); background:#f9fbf7; border-radius:30px; padding:6px 12px; font-size:.85rem; white-space:nowrap; min-height:38px; display:inline-flex; align-items:center; gap:5px }
+.chips { display:flex; gap:7px; flex-wrap:wrap; align-items:center }
+.pill.current { color:#fff; background:var(--forest); border-color:var(--forest) }
+
+/* 表单控件 */
+.bar { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 12px }
+.field,.select,textarea { width:100%; border:1px solid #bccbbb; border-radius:11px; min-height:44px; background:#fff; padding:9px 12px; font-size:16px }
+.field:focus,textarea:focus,.select:focus { outline:2px solid #759b70; outline-offset:1px }
+textarea { resize:vertical; min-height:92px; line-height:1.6 }
+.field-wrap { flex:1; min-width:min(100%,175px) }
+.field-label { font-size:.86rem; display:block; font-weight:680; margin-bottom:5px }
+
+/* 词卡与三色积木拆词交互 */
+.review-wrap,.quiz-wrap,.readable { width:min(100%,820px); margin-inline:auto }
+.review-meta { margin-bottom:12px; font-size:.86rem }
+.card { min-height:260px }
+.word-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:0 0 12px; border-bottom:1px solid var(--line); margin-bottom:13px }
+.word-title { font-size:clamp(1.5rem,5vw,2.6rem); color:var(--forest-dark); font-weight:750; letter-spacing:-.04em; overflow-wrap:anywhere; line-height:1.18 }
+.gloss { font-size:1.22rem; font-weight:750; color:var(--forest-dark) }
+.context { font-size:.92rem; margin:7px 0 13px; color:var(--muted) }
+
+.parts-legend { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:10px 0 6px; font-size:.76rem; color:var(--muted) }
+.parts-legend span { display:inline-flex; align-items:center; gap:5px }
+.parts-legend i { width:9px; height:9px; border-radius:50%; display:inline-block }
+.parts { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:8px 0 12px }
+.part-plus { align-self:center; color:#94a3b8; font-weight:750; font-size:1rem; user-select:none }
+.part {
+  display:grid; align-content:start; gap:3px; border-radius:13px; padding:10px 13px;
+  min-width:82px; min-height:56px; text-align:left; border:1.5px solid transparent;
+  transition:transform 120ms ease,box-shadow 120ms ease;
+}
+.part:hover { transform:translateY(-1px); box-shadow:0 4px 12px #0000000e }
+.part.active { box-shadow:0 0 0 2.5px var(--forest) }
+.part-role { font-size:.69rem; font-weight:750; letter-spacing:.03em; opacity:.9 }
+.part b { font:750 1.05rem system-ui,sans-serif; letter-spacing:-.01em }
+.part small { font-size:.82rem; line-height:1.35 }
+.part.is-pre { background:var(--pre-bg); border-color:var(--pre-bd); color:var(--pre-ink) }
+.part.is-root { background:var(--root-bg); border-color:var(--root-bd); color:var(--root-ink) }
+.part.is-suf { background:var(--suf-bg); border-color:var(--suf-bd); color:var(--suf-ink) }
+
+.part-inspector {
+  border-radius:13px; background:#fbfcf8; border:1.5px solid var(--line);
+  padding:13px 15px; margin:8px 0 14px; font-size:.91rem;
+  animation:fadeIn 150ms ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(-4px) } to { opacity:1; transform:none } }
+.part-inspector-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap }
+
+.soft-box { border-radius:12px; background:#f1f6ee; border:1px solid #dce8d7; padding:13px 14px; margin:12px 0 }
+.soft-box.warn { background:var(--amber); border-color:#ecdcb7 }
+.soft-box p + p { margin-top:5px }
+.example { display:block; font-size:1.02rem; line-height:1.6; color:var(--forest-dark); margin:6px 0 }
+.eng { font-family:system-ui,sans-serif; overflow-wrap:anywhere }
+.grade { margin-top:17px; padding-top:15px; border-top:1px solid var(--line) }
+.grade .row { margin-top:9px }
+.grade .btn { flex:1; min-width:100px }
+.progress-note { color:var(--muted); font-size:.84rem; margin-top:9px }
+.grade-again { background:#f8e9e6; color:#6c3127 }
+.grade-hard { background:var(--amber); color:#623a09 }
+
+/* 摸底测验 */
+.responses { display:grid; gap:9px; margin:13px 0 }
+.option { display:flex; text-align:left; align-items:center; min-height:48px; gap:12px; background:#fff; border:1px solid var(--line); border-radius:11px; padding:9px 12px }
+.option b { flex:none; width:28px; height:28px; display:grid; place-items:center; font-size:.8rem; color:var(--forest-dark); border-radius:7px; background:var(--mint) }
+.option:hover,.option.selected { background:#f0f7ec; border-color:#69946e }
+.quiz-word { color:var(--forest-dark); display:inline; font-size:1.38rem; font-weight:740 }
+.result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0 }
+.result-grid .stat { box-shadow:none; min-height:75px; border-radius:12px }
+.result-list { list-style:none; margin:10px 0 0; padding:0 }
+.result-list li { padding:7px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+details { margin:12px 0 }
+summary { cursor:pointer; color:var(--forest); font-weight:700; min-height:38px; display:flex; align-items:center }
+details p { margin-top:8px }
+
+/* 词表列表 */
+.word-list { display:grid; gap:8px }
+.word-row {
+  display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:10px; align-items:center;
+  padding:10px 12px; border:1px solid var(--line); background:#fff; border-radius:13px;
+  transition:border-color 140ms ease,background 140ms ease;
+}
+.word-row:hover { border-color:#9ab69a; background:#fbfdf9 }
+.word-link { border:0; background:transparent; text-align:left; color:var(--forest-dark); padding:2px 4px; min-width:0; min-height:44px; display:flex; flex-direction:column; justify-content:center }
+.word-link b { display:block; overflow-wrap:anywhere; font-size:1.04rem }
+.word-link small { display:block; color:var(--muted); line-height:1.45; padding:2px 0 }
+.word-link:hover b { text-decoration:underline; text-underline-offset:3px }
+.word-tags { display:flex; flex-direction:column; align-items:flex-end; gap:4px }
+.pager { margin-top:14px; justify-content:center }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.timeline { display:grid; gap:8px; margin-top:12px }
+.timeline div { padding:9px 11px; border-left:3px solid #acc2a4; background:#f4f7f1; border-radius:0 8px 8px 0; display:flex; justify-content:space-between; gap:8px; font-size:.9rem }
+.check { display:flex; align-items:flex-start; gap:8px; font-size:.92rem; margin:8px 0; cursor:pointer; min-height:36px }
+.check input { accent-color:var(--green); margin-top:5px; width:18px; height:18px; flex:none }
+.error { color:var(--red); font-size:.9rem; margin-top:6px }
+.success { color:var(--forest); font-weight:700; font-size:.9rem; margin-top:6px }
+.study-footer { color:var(--muted); font-size:.81rem; margin-top:23px; padding-top:12px; border-top:1px solid var(--line) }
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 28px); padding:10px 16px; background:var(--forest-dark); color:#fff; border-radius:11px; box-shadow:var(--shadow); z-index:60; font-size:.9rem }
+.timer { font:700 1.45rem ui-monospace,monospace; font-variant-numeric:tabular-nums; margin:.35rem 0 }
+
+/* 底部上拉抽屉 (Mobile Bottom Sheet) / 居中弹窗 (Desktop Modal) */
+.sheet-backdrop {
+  position:fixed; inset:0; background:#10312666; backdrop-filter:blur(2px);
+  z-index:45; display:grid; place-items:center; padding:16px;
+}
+.sheet {
+  background:#fff; width:min(100%,650px); max-height:86dvh; overflow-y:auto;
+  border-radius:20px; padding:22px 24px 26px; box-shadow:0 20px 48px #0a1f1638;
+  position:relative; -webkit-overflow-scrolling:touch;
+}
+.sheet-handle { display:none; width:40px; height:4px; border-radius:4px; background:#cbd5e1; margin:0 auto 12px }
+.sheet-close {
+  position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%;
+  border:1px solid var(--line); background:#f8fafc; color:var(--ink); font-size:1.25rem;
+  display:grid; place-items:center;
+}
+
+/* 平板端 (761px - 1024px) */
+@media (max-width:1024px) {
+  .shell { grid-template-columns:196px minmax(0,1fr) }
+  .sidebar { padding-inline:12px }
+  .two { grid-template-columns:1fr }
+  .hero-art::before { width:200px; height:200px }
+  .hero-art::after { width:240px; height:240px }
+}
+
+/* 手机端 (<= 760px) */
+@media (max-width:760px) {
+  .shell { display:block }
+  .sidebar { display:none }
+  .topbar { padding:10px 16px; min-height:52px }
+  .topbar #crumb { display:none }
+  .top-mobile-brand { display:flex }
+  main { padding:16px 14px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 26px) }
+  .mobile-nav {
+    display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    background:#fbfcf8f5; backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -4px 16px #163f340d;
+  }
+  .mobile-nav a {
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:54px; border-radius:10px; color:#52645a; font-size:.72rem; font-weight:600;
+  }
+  .mobile-nav a svg { width:1.25rem; height:1.25rem }
+  .mobile-nav a[aria-current="page"] { color:var(--forest-dark); background:#e8eee2; font-weight:750 }
+  .toast { bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px) }
+  .hero { padding:22px 18px; min-height:0; grid-template-columns:1fr }
+  .hero-art { display:none }
+  .hero p:not(.eyebrow) { font-size:.92rem; margin:8px 0 14px }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:12px 0 16px }
+  .stat { min-height:76px; padding:12px 13px; border-radius:14px }
+  .stat b { font-size:1.45rem }
+  .panel { padding:16px; border-radius:16px }
+  .tile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+  .tile { padding:12px; border-radius:14px }
+  .form-grid { grid-template-columns:1fr }
+  .word-row { grid-template-columns:44px minmax(0,1fr) auto; gap:8px; padding:9px 10px }
+  .sheet-backdrop { align-items:end; padding:0 }
+  .sheet {
+    width:100%; max-height:88dvh; border-radius:22px 22px 0 0;
+    padding:12px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    animation:slideUp 180ms ease-out;
+  }
+  @keyframes slideUp { from { transform:translateY(24px); opacity:.8 } to { transform:none; opacity:1 } }
+  .sheet-handle { display:block }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">跳到学习内容</a>
+<div class="shell">
+  <aside class="sidebar" aria-label="主导航">
+    <a href="#home" class="brand">
+      <span class="brand-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 18V5l6.5 2L17 5v13l-6.5 2L4 18Zm6.5 2V7M19 8l2-1v12l-6 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><b>词汇练习室</b><small>DSE ETYMOLOGY</small></span>
+    </a>
+    <div class="nav-label">学习空间</div>
+    <nav id="nav"></nav>
+    <div class="sidebar-bottom">
+      <div class="mini-meta"><b>首轮词表覆盖</b><span id="side-count"></span></div>
+      <div class="meter"><span id="side-meter"></span></div>
+      <p>学习进度自动保存在本地</p>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <a href="#home" class="top-mobile-brand">
+        <span class="brand-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 18V5l6.5 2L17 5v13l-6.5 2L4 18Zm6.5 2V7M19 8l2-1v12l-6 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>DSE 词汇练习室</span>
+      </a>
+      <span id="crumb"></span>
+      <span id="today" class="top-date"></span>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="底部导航"></nav>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script>
+"use strict";
+
+/* ==========================================================================
+   1. 《词根词缀完全手册》核心词缀字典 (前缀 p / 词根 r / 后缀 s)
+   ========================================================================== */
+const AFFIX_DICT = {
+  p: {
+    un: ["un-", "不，未（日耳曼系否定前缀）", "第 1 章 · 1.1", "默认接日耳曼词根（如 unhappy, unlock）；拉丁词根多用 in- 系。"],
+    in: ["in-", "不，无 / 向内（拉丁系双义前缀）", "第 1 章 · 1.2 / 第 5 章 · 5.1", "接形容词多表「不」（invisible），接动作词根多表「向内」（inject, invade）。"],
+    im: ["im-", "不，无 / 向内（in- 在 b/m/p 前的同化变形）", "第 1 章 · 1.2", "为连读顺口，in + possible → impossible，im + port → import。"],
+    il: ["il-", "不，无（in- 在 l 前的同化变形）", "第 1 章 · 1.2", "如 in + legal → illegal。"],
+    ir: ["ir-", "不，无（in- 在 r 前的同化变形）", "第 1 章 · 1.2", "如 in + responsible → irresponsible，ir + reversible → irreversible。"],
+    dis: ["dis-", "不，相反 / 分开、散布", "第 1 章 · 1.3", "两层含义：表否定（dishonest, disagree）或表分开（dismiss, disseminate）。"],
+    non: ["non-", "非，无（客观中性否定）", "第 1 章 · 1.4", "对比 un-：non-professional 仅陈述「非职业」，不带贬义。"],
+    a: ["a-", "缺乏，无（希腊系否定，辅音前）", "第 1 章 · 1.5", "多见于学术与抽象词，如 apathetic（冷漠的）、amoral（与道德无关）。"],
+    an: ["an-", "缺乏，无（希腊系否定，元音前）", "第 1 章 · 1.5", "如 an + onym（名字）+ ous → anonymous（匿名的）。"],
+    mis: ["mis-", "错误地，糟糕地（古英语）", "第 1 章 · 1.6", "偏无意做错（misunderstand, misnomer），区别于 mal- 的恶意。"],
+    mal: ["mal-", "坏，恶（拉丁 malus）", "第 1 章 · 1.7", "程度比 mis- 重，常带贬义或病态，如 malware, malnutrition, malevolent。"],
+    dys: ["dys-", "异常，困难（希腊系）", "第 1 章 · 1.8", "医学、社会学高频，如 dysfunction（功能障碍）、dystopia（反乌托邦）。"],
+    de: ["de-", "去除、向下、相反", "第 1 章 · 1.9", "接积极词表反向（decode），接状态词表去除（dehydration, degradation）。"],
+    bene: ["bene-", "好、善（拉丁系，与 mal- 相对）", "第 1 章 · 1.10", "如 benefit（益处）、benevolent（仁慈的）。"],
+    over: ["over-", "过度，超过（古英语）", "第 2 章 · 2.1", "日常程度前缀，如 overtime（加班）、overrated（被高估的）、override（推翻）。"],
+    under: ["under-", "不足，在下（古英语）", "第 2 章 · 2.2", "与 over- 相对，如 underweight（过轻）、undermine（暗中削弱）。"],
+    super: ["super-", "超过，最高（拉丁系）", "第 2 章 · 2.3", "与 sub- 成对，如 supervisor（主管）、superficial（表面的）、supersede（取代）。"],
+    sub: ["sub-", "下面，次要（拉丁系）", "第 2 章 · 2.4", "同化变形有 suc-/suf-/sup-/sus-，如 submarine（潜艇）、subordinate（下属）。"],
+    sus: ["sus-", "下面，承托（sub- 在 c/p/t 前变形）", "第 2 章 · 2.4", "如 sustainable（可持续的，从下面托住）、susceptible（易受影响的）。"],
+    hyper: ["hyper-", "过度，超高（希腊系）", "第 2 章 · 2.5", "多见于医学与学术词，如 hypertension（高血压）、hyperactive（多动的）。"],
+    hypo: ["hypo-", "低于，不足（希腊系）", "第 2 章 · 2.6", "与 hyper- 成对，如 hypothesis（假设）、hypothermia（体温过低）。"],
+    pre: ["pre-", "在……之前（拉丁通用）", "第 3 章 · 3.1", "时间或位置在前，如 prescription（处方）、precedent（先例）、preserve（保护）。"],
+    post: ["post-", "在……之后（拉丁）", "第 3 章 · 3.2", "与 pre- 成对，如 postpone（推迟）、postgraduate（研究生）。"],
+    fore: ["fore-", "在……之前（日耳曼系）", "第 3 章 · 3.4", "多接日常英文词，如 forehead（额头）、forecast（预测）、foresight（远见）。"],
+    re: ["re-", "再次 / 向回（拉丁双义前缀）", "第 3 章 · 3.5", "拆词必辨：表「再次」（recycle, revitalize）或表「向回」（restore, retract）。"],
+    retro: ["retro-", "向后、复古（拉丁）", "第 3 章 · 3.6", "比 re- 更强调回溯，如 retrospect（回顾）、retroactive（追溯既往的）。"],
+    ex: ["ex-", "出 / 向外 / 前任", "第 3 章 · 3.7 / 第 5 章 · 5.2", "常态前变 e-（emission），f 前变 ef-，如 expedition（考察）、expel（开除）。"],
+    e: ["e-", "向外（ex- 在辅音前的变体）", "第 5 章 · 5.2", "如 emission（排放）、evoke（唤起）、enunciate（清晰发音）。"],
+    mono: ["mono-", "一、单（希腊系）", "第 4 章 · 4.1", "多用于学术、技术词，如 monotone（单调）、monolithic（铁板一块的）。"],
+    uni: ["uni-", "一、单（拉丁系）", "第 4 章 · 4.2", "比 mono- 更通用，如 unique（独特的）、unanimous（一致同意的）。"],
+    bi: ["bi-", "二、双（拉丁）", "第 4 章 · 4.3", "如 bilingual（双语的）、bilateral（双边的）。"],
+    tri: ["tri-", "三（拉丁/希腊同源）", "第 4 章 · 4.4", "如 tripod（三脚架）、triangle（三角形）。"],
+    multi: ["multi-", "多（拉丁系）", "第 4 章 · 4.5", "日常与商业高频，如 multimedia（多媒体）、multifaceted（多方面的）。"],
+    poly: ["poly-", "多（希腊系）", "第 4 章 · 4.6", "偏学术技术，如 polymath（博学者）、polygon（多边形）。"],
+    semi: ["semi-", "半（拉丁）", "第 4 章 · 4.7", "如 semi-final（半决赛）、semiconductor（半导体）。"],
+    omni: ["omni-", "全部、所有（拉丁）", "第 4 章 · 4.8", "如 omnivore（杂食动物）、omniscient（全知的）。"],
+    ad: ["ad-", "朝向、接近（拉丁）", "第 5 章 · 5.3", "同化变形极多（ac/af/ag/al/an/ap/ar/as/at），如 adopt（收养）、adrenaline（肾上腺素）。"],
+    ap: ["ap-", "朝向、接近（ad- 在 p 前同化）", "第 5 章 · 5.3", "如 approach（靠近）、application（申请）。"],
+    ac: ["ac-", "朝向、接近（ad- 在 c 前同化）", "第 5 章 · 5.3", "如 access（访问权限）、accept（接受）、accommodate（容纳）。"],
+    pro: ["pro-", "向前、支持（拉丁）", "第 5 章 · 5.5", "表「向前」（prospectus, promotion）或「支持」（proactive）。"],
+    contra: ["contra-", "对抗、反对（拉丁）", "第 5 章 · 5.6", "如 contradict（反驳）、contravene（违反）。"],
+    counter: ["counter-", "对抗、反对（法语化变体）", "第 5 章 · 5.6", "如 counterintuitive（反直觉的）、counterproductive（适得其反的）。"],
+    trans: ["trans-", "穿过、转变（拉丁）", "第 5 章 · 5.7", "如 transport（运输）、transparent（透明的）、transient（短暂的）。"],
+    inter: ["inter-", "在……之间（拉丁）", "第 5 章 · 5.8", "涉及两者或多者之间，如 intersection（交叉路口）、interpersonal（人际的）。"],
+    intra: ["intra-", "在……之内（拉丁）", "第 5 章 · 5.9", "涉及单一系统内部，如 intranet（内网）、intravenous（静脉内的）。"],
+    intro: ["intro-", "向内（拉丁）", "第 5 章 · 5.9", "强调朝向内部，如 introverted（内向的）、introspective（自省的）。"],
+    extro: ["extro-", "向外（extra- 变体，与 intro- 相对）", "前缀篇 · 补遗速览", "如 extroverted（外向的）。"],
+    extra: ["extra-", "以外、超出（拉丁）", "前缀篇 · 补遗速览", "如 extra-curricular（课外的）、extraordinary（非凡的）。"],
+    circum: ["circum-", "环绕（拉丁）", "第 5 章 · 5.10", "如 circumvent（规避、绕过）、circumstance（情况）。"],
+    en: ["en-", "使……成为；放入（法语化前缀）", "第 5 章 · 5.13", "如 endangered（濒危的）、enroll（注册）、engender（引起）。"],
+    em: ["em-", "使……成为；放入（en- 在 b/m/p 前）", "第 5 章 · 5.13", "如 embrace（拥抱）、empower（授权）。"],
+    auto: ["auto-", "自身；自动（希腊）", "第 5 章 · 5.14", "如 autobiography（自传）、autonomous（自主的）。"],
+    self: ["self-", "自己（古英语）", "第 5 章 · 5.18", "如 self-confidence（自信）、self-esteem（自尊）、selfish（自私的）。"],
+    with: ["with-", "反对、向回（古英语 wið）", "第 5 章 · 5.17", "区别于介词「伴随」，前缀 with- 表撤回或对抗，如 withdraw（取款/撤回）。"],
+    co: ["co-", "一起、共同（com- 在元音/h 前）", "第 6 章 · 6.1", "如 cooperation（合作）、coexist（共存）。"],
+    com: ["com-", "一起、共同（拉丁，在 b/m/p 前）", "第 6 章 · 6.1", "如 commemorate（纪念）、compassionate（富有同情心的）。"],
+    con: ["con-", "一起、共同（拉丁通用）", "第 6 章 · 6.1", "如 confident（自信的）、conservation（保育）、conscious（有意识的）。"],
+    col: ["col-", "一起、共同（com- 在 l 前同化）", "第 6 章 · 6.1", "如 collision（碰撞）、collaborate（协作）。"],
+    cor: ["cor-", "一起、共同（com- 在 r 前同化）", "第 6 章 · 6.1", "如 corroborate（证实）、correspond（对应）。"],
+    syn: ["syn-", "一起、共同（希腊系）", "第 6 章 · 6.2", "多用于学术与医学，如 synergy（协同效应）、synthesis（综合）。"],
+    sym: ["sym-", "一起、共同（syn- 在 b/m/p 前）", "第 6 章 · 6.2", "如 sympathetic（同情的）、symbiosis（共生）。"],
+    neo: ["neo-", "新（希腊）", "第 7 章 · 7.3", "如 neologism（新造词）、neonatal（新生儿的）。"],
+    meta: ["meta-", "超越、变化、关于自身（希腊）", "第 7 章 · 7.5", "如 metabolism（新陈代谢）、metaphor（隐喻）、meta-analysis（元分析）。"],
+    micro: ["micro-", "小、微观（希腊）", "第 8 章 · 8.2", "如 microphone（麦克风）、microwave（微波）、microcosm（微观缩影）。"],
+    anti: ["anti-", "反对、相反（希腊）", "前缀篇 · 补遗速览", "如 antibiotics（抗生素）、antiseptic（消毒的）。"],
+    bio: ["bio-", "生命、生物（希腊）", "第 13 章 · 13.2", "如 biodegradable（可生物降解的）、biodiversity（生物多样性）。"],
+    eco: ["eco-", "生态、环境（希腊 oikos 家园）", "第 18 章 · 18.10", "如 eco-friendly（环保的）、economy（经济）。"],
+    cyber: ["cyber-", "网络、计算机空间", "现代高频构词", "如 cyberbullying（网络欺凌）、cybersecurity（网络安全）。"]
+  },
+  r: {
+    spect: ["spect", "看（动作，拉丁 specere）", "第 9 章 · 9.1", "强调看的动作，如 prospectus（招生简章）、inspect（检查）。"],
+    spic: ["spic", "看（spect 的变体）", "第 9 章 · 9.1", "如 conspicuous（显眼的）、perspicacious（有洞察力的）。"],
+    vis: ["vis", "看（结果，拉丁 videre）", "第 9 章 · 9.2", "强调看到的结果或视野，如 supervisor（主管）、visible（看得见的）。"],
+    vid: ["vid", "看（vis 的同源词根）", "第 9 章 · 9.2", "如 evident（明显的）、video（视频）。"],
+    aud: ["aud", "听（拉丁 audire）", "第 9 章 · 9.4", "如 auditorium（大礼堂）、auditor（审计员）、audible（听得见的）。"],
+    audi: ["audi", "听（aud 的连接形）", "第 9 章 · 9.4", "如 audience（观众）、audio（音频）。"],
+    son: ["son", "声音（拉丁 sonus）", "第 9 章 · 9.5", "泛指声波或回响，如 resonance（共鸣）、supersonic（超音速的）。"],
+    tact: ["tact", "触（拉丁 tangere）", "第 9 章 · 9.6", "如 contact（联系）、intact（完好无损的）。"],
+    tang: ["tang", "触（tact 的同源词根）", "第 9 章 · 9.6", "如 tangible（有形的）、intangible（无形的）。"],
+    dict: ["dict", "说、断言（拉丁 dicere）", "第 10 章 · 10.1", "如 predict（预测）、verdict（裁决）、contradict（反驳）。"],
+    claim: ["claim", "喊、呼喊（拉丁 clamare）", "第 10 章 · 10.4", "语气比 voc 更强，如 exclaim（惊呼）、proclaim（宣告）。"],
+    phon: ["phon", "声音、语音（希腊 phōnē）", "第 10 章 · 10.7", "多指人声或扩音设备，如 microphone（麦克风）、symphony（交响乐）。"],
+    phone: ["phone", "声音、电话（phon 派生）", "第 10 章 · 10.7", "如 smartphone, homophone（同音词）。"],
+    log: ["log", "言说、推理、学问（希腊 logos）", "第 10 章 · 10.9", "如 neologism（新造词）、dialogue（对话）、logic（逻辑）。"],
+    graph: ["graph", "写、画、记录（希腊 graphein）", "第 10 章 · 10.10", "如 biography（传记）、photographer（摄影师）、calligraphy（书法）。"],
+    script: ["script", "写（拉丁 scribere 过去分词）", "第 10 章 · 10.11", "如 prescription（处方）、manuscript（手稿）。"],
+    tract: ["tract", "拉、拖（拉丁 trahere）", "第 11 章 · 11.1", "如 attract（吸引）、extract（提取）、retract（撤回）。"],
+    ject: ["ject", "扔、投（拉丁 jacere）", "第 11 章 · 11.2", "如 injection（注射）、projector（投影仪）、reject（拒绝）。"],
+    mit: ["mit", "送、放（拉丁 mittere）", "第 11 章 · 11.3", "如 submit（提交）、emit（排放）。"],
+    miss: ["miss", "送、放（mit 的过去分词干）", "第 11 章 · 11.3", "如 emission（排放）、dismiss（解雇）、mission（任务）。"],
+    port: ["port", "运、带（拉丁 portare）", "第 11 章 · 11.4", "超级词根：import/export/transport/support/deport。"],
+    duct: ["duct", "引、导（拉丁 ducere）", "第 11 章 · 11.5", "如 conduct（进行/指挥）、product（产品）。"],
+    ven: ["ven", "来（拉丁 venire）", "第 11 章 · 11.7", "如 intervene（干预）、contravene（违反）。"],
+    vent: ["vent", "来（ven 的过去分词干）", "第 11 章 · 11.7", "如 adventure（冒险）、circumvent（规避）、prevent（阻止）。"],
+    grad: ["grad", "走、步（拉丁 gradi）", "第 11 章 · 11.8", "如 graduate（毕业生）、gradual（逐渐的）。"],
+    ced: ["ced", "走、让（拉丁 cedere）", "第 11 章 · 11.9", "如 precedent（先例）、concede（让步）。"],
+    cess: ["cess", "走、让（ced 的名词词干）", "第 11 章 · 11.9", "如 access（访问权限）、process（过程）。"],
+    curr: ["curr", "跑、流（拉丁 currere）", "第 11 章 · 11.11", "如 extra-curricular（课外的）、current（当前的）。"],
+    act: ["act", "做、驱动、行动（拉丁 agere）", "第 11 章 · 11.12", "如 action（动作）、social interaction（社会交往）。"],
+    pos: ["pos", "放、置（拉丁 ponere）", "第 11 章 · 11.13", "如 deposit（存款）、propose（提议）。"],
+    pend: ["pend", "悬挂、衡量（拉丁 pendere）", "第 11 章 · 11.14", "如 dependable（可靠的）、suspend（暂停）。"],
+    vert: ["vert", "转、向（拉丁 vertere）", "第 11 章 · 11.17", "如 extroverted（外向的）、introverted（内向的）。"],
+    vers: ["vers", "转、向（vert 的名词/形容词干）", "第 11 章 · 11.17", "如 anniversary（周年纪念）、diversity（多样性）。"],
+    rupt: ["rupt", "破裂（拉丁 rumpere）", "第 11 章 · 11.19", "如 bankrupt（破产的）、disrupt（扰乱）、interrupt（打断）。"],
+    sect: ["sect", "切、分（拉丁 secare）", "第 11 章 · 11.21", "如 section（分区）、intersection（交叉路口）。"],
+    punct: ["punct", "点、刺（拉丁 pungere）", "第 11 章 · 11.22", "如 acupuncture（针灸）、punctuality（守时）。"],
+    cogn: ["cogn", "知、认识（拉丁 cognoscere）", "第 12 章 · 12.1", "如 cognitive（认知的）、recognize（认出）。"],
+    sci: ["sci", "知（拉丁 scire）", "第 12 章 · 12.2", "如 conscious（有意识的）、unconscious（失去知觉的）、science（科学）。"],
+    mem: ["mem", "记忆（拉丁 memor）", "第 12 章 · 12.3", "如 memoir（回忆录）、commemorate（纪念）、memory（记忆）。"],
+    put: ["put", "思考、计算（拉丁 putare）", "第 12 章 · 12.4", "如 dispute（争论/异议）、compute（计算）、reputation（声誉）。"],
+    jud: ["jud", "判断（拉丁 judicare）", "第 12 章 · 12.5", "如 judge（法官/评委）、judicious（明智的）。"],
+    path: ["path", "感受、痛苦（希腊 pathos）", "第 12 章 · 12.7", "如 sympathetic（同情的）、apathetic（冷漠的）、empathy（共情）。"],
+    fid: ["fid", "信、信任（拉丁 fides）", "第 12 章 · 12.11", "如 confident（自信的）、confidence（信心）、fidelity（忠诚）。"],
+    sign: ["sign", "标记、记号（拉丁 signum）", "第 12 章 · 12.12", "如 signal（信号）、assignment（作业）、significant（重要的）。"],
+    vit: ["vit", "生、活（拉丁 vivere）", "第 13 章 · 13.1", "如 revitalize（使恢复活力）、vital（至关重要的）。"],
+    bio: ["bio", "生命（希腊 bios）", "第 13 章 · 13.2", "如 biography（传记）、antibiotics（抗生素）、aerobic（有氧的）。"],
+    anim: ["anim", "灵魂、生命（拉丁 anima）", "第 13 章 · 13.3", "如 animation（动画）、unanimous（一致的）。"],
+    gen: ["gen", "生、种（拉丁/希腊）", "第 13 章 · 13.6", "如 genre（类型）、engender（引起）、generation（一代）。"],
+    corp: ["corp", "身体、整体（拉丁 corpus）", "第 13 章 · 13.9", "如 corporation（公司法人）、incorporate（纳入）。"],
+    ped: ["ped", "脚（拉丁 pes）", "第 13 章 · 13.11", "如 pedestrian（行人）、expedition（考察）。注意 pedagogy 的 pedi- 指儿童。"],
+    pod: ["pod", "脚（希腊 pous，与 ped 同义）", "第 13 章 · 13.11", "如 tripod（三脚架）、podium（讲台）。"],
+    derm: ["derm", "皮肤（希腊 derma）", "第 13 章 · 13.12", "如 dermatology（皮肤科）、epidermis（表皮）。"],
+    somn: ["somn", "睡眠（拉丁 somnus）", "第 13 章 · 13.15", "如 insomnia（失眠）、somnolent（困倦的）。"],
+    vor: ["vor", "吃、吞（拉丁 vorare）", "第 13 章 · 13.17", "如 herbivore（草食动物）、carnivore（肉食动物）、omnivore（杂食动物）。"],
+    vore: ["vore", "以……为食（vor 派生）", "第 13 章 · 13.17", "构成所有食性名词后缀。"],
+    temp: ["temp", "时间（拉丁 tempus）", "第 14 章 · 14.2", "如 temporary（临时的）、contemporary（当代的）。"],
+    tempor: ["tempor", "时间（temp 的词干形）", "第 14 章 · 14.2", "如 contemporary（同时代的）。"],
+    ann: ["ann", "年（拉丁 annus）", "第 14 章 · 14.3", "如 anniversary（周年纪念）、annual（每年的）。"],
+    aqua: ["aqua", "水（拉丁）", "第 14 章 · 14.6", "如 aquarium（水族馆）、aquatic（水生的）。"],
+    hydr: ["hydr", "水（希腊 hydōr）", "第 14 章 · 14.6", "如 dehydration（脱水）、hydro-electric（水力发电的）。"],
+    fin: ["fin", "终、限、边界（拉丁 finis）", "第 14 章 · 14.9", "如 final（决赛/最终的）、define（定义）。"],
+    termin: ["termin", "边界、结束（拉丁 terminus）", "第 14 章 · 14.10", "如 determination（决心）、terminate（终止）。"],
+    dur: ["dur", "持久、硬（拉丁 durare）", "第 14 章 · 14.11", "如 durable（耐用的）、endurance（耐力）。"],
+    sider: ["sider", "星（拉丁 sidus）", "第 14 章 · 14.13", "consider 原义「观星审视」，如 considerate（体贴的）。"],
+    medi: ["medi", "中、中间（拉丁 medius）", "第 15 章 · 15.2", "如 medieval（中世纪的）、multimedia（多媒体）。"],
+    mod: ["mod", "方式、尺度（拉丁 modus）", "第 15 章 · 15.10", "如 modern（现代的）、modify（修改）。"],
+    cap: ["cap", "拿、取（拉丁 capere）", "第 16 章 · 16.1", "变形有 cept/ceiv/cip，如 capable（有能力的）。"],
+    cept: ["cept", "拿、取（cap 变形）", "第 16 章 · 16.1", "如 susceptible（易受影响的）、concept（概念）。"],
+    fact: ["fact", "做、产生（拉丁 facere）", "第 16 章 · 16.4", "如 artifact（人工制品/文物）、factory（工厂）。"],
+    oper: ["oper", "工作、操作（拉丁 operari）", "第 16 章 · 16.5", "如 operation（手术/操作）、cooperation（合作）。"],
+    labor: ["labor", "劳动（拉丁）", "第 16 章 · 16.6", "如 laboratory（实验室）、collaborate（合作）。"],
+    struct: ["struct", "建造（拉丁 struere）", "第 16 章 · 16.7", "如 instructor（教练/指导员）、infrastructure（基础设施）。"],
+    plic: ["plic", "折叠、拼合（拉丁 plicare）", "第 16 章 · 16.10", "如 application（申请/应用）、complicate（使复杂）。"],
+    nov: ["nov", "新（拉丁 novus）", "第 16 章 · 16.13", "如 novel（小说/新颖的）、innovation（创新）。"],
+    soci: ["soci", "同伴、社会（拉丁 socius）", "第 17 章 · 17.7", "如 sociable（善于交际的）、society（社会）。"],
+    serv: ["serv", "守护、服务（拉丁 servare）", "第 17 章 · 17.9", "如 preserve（保护）、conservation（保育）、conservative（保守的）。"],
+    leg: ["leg", "法、读、选（拉丁 legere）", "第 17 章 · 17.11", "如 legend（传奇）、legacy（遗产）、legal（合法的）。"],
+    lect: ["lect", "法、读、选（leg 变形）", "第 17 章 · 17.11", "如 lecture（讲座）、select（选择）。"],
+    lig: ["lig", "法、读、选（leg 变形）", "第 17 章 · 17.11", "如 diligent（勤勉的）、eligible（有资格的）。"],
+    art: ["art", "技艺（拉丁 ars）", "第 16 章 · 16.9", "如 artist（艺术家）、artifact（文物）。"],
+    phob: ["phob", "怕（希腊 phobos）", "第 12 章 · 12.9", "如 phobia（恐惧症）、xenophobia（排外）。"],
+    cur: ["cur", "关心、注意（拉丁 cura）", "第 9 章 · 补遗", "如 curious（好奇的）、accurate（准确的）。"],
+    cosm: ["cosm", "宇宙、世界（希腊 kosmos）", "第 14 章 · 补遗", "如 microcosm（微观世界/缩影）、cosmopolitan（国际化的）。"],
+    erg: ["erg", "能量、工作（希腊 ergon）", "第 6 章 · 6.2", "如 synergy（协同效应）、energy（能量）。"]
+  },
+  s: {
+    tion: ["-tion", "动作 / 结果 / 状态（名词后缀）", "第 18 章 · 18.1", "最常用的动词名词化后缀，如 action, injection。"],
+    sion: ["-sion", "动作 / 结果（d/s/t 结尾动词变名词）", "第 18 章 · 18.1", "如 collision, invasion, expulsion。"],
+    ation: ["-ation", "动作 / 结果 / 状态（名词后缀）", "第 18 章 · 18.1", "如 application, conservation, animation。"],
+    ment: ["-ment", "动作的结果 / 制度（名词后缀）", "第 18 章 · 18.2", "偏向具体成果或制度，如 assignment, compartment。"],
+    ance: ["-ance", "状态 / 行为（名词后缀）", "第 18 章 · 18.3", "常对应 -ant 形容词，如 perseverance, acquaintance。"],
+    ence: ["-ence", "状态 / 行为（名词后缀）", "第 18 章 · 18.3", "常对应 -ent 形容词，如 confidence（confident）。"],
+    ity: ["-ity", "性质 / 程度（拉丁抽象名词后缀）", "第 18 章 · 18.4", "如 biodiversity, punctuality, captivity。"],
+    ness: ["-ness", "状态（日耳曼日常名词后缀）", "第 18 章 · 18.5", "如 awareness, dizziness。"],
+    ism: ["-ism", "主义 / 学说 / 行为（名词后缀）", "第 18 章 · 18.6", "如 plagiarism（抄袭）、neologism（新造词）、metabolism。"],
+    er: ["-er", "人 / 工具（日耳曼名词后缀）", "第 18 章 · 18.7", "如 photographer, calligrapher, skyscraper。"],
+    or: ["-or", "人 / 器具（拉丁正式名词后缀）", "第 18 章 · 18.7", "如 instructor, auditor, projector。"],
+    ist: ["-ist", "主义 / 专业从事者（名词后缀）", "第 18 章 · 18.7", "如 artist, pharmacist, environmentalist, receptionist。"],
+    ian: ["-ian", "领域 / 专业人士（名词后缀）", "第 18 章 · 18.7", "如 musician, librarian, politician, dietician。"],
+    ship: ["-ship", "身份 / 关系 / 能力（名词后缀）", "第 18 章 · 18.8", "如 leadership, scholarship, internship, viewership。"],
+    ure: ["-ure", "行为 / 集合 / 结果（名词后缀）", "第 18 章 · 18.9", "如 lecture, adventure, acupuncture。"],
+    ology: ["-ology", "……学（研究学科名词后缀）", "第 18 章 · 18.10", "如 dermatology, psychology, biology。"],
+    graphy: ["-graphy", "书写 / 记录 / 制图（学科名词）", "第 18 章 · 18.10", "如 photography, biography, calligraphy, cinematography。"],
+    let: ["-let", "小化（指小名词后缀）", "第 18 章 · 18.12", "如 bracelet（手镯）, booklet（小册子）。"],
+    ese: ["-ese", "国 / 语系（名词/形容词后缀）", "第 18 章 · 18.16", "如 Cantonese（粤语）, Shanghainese（上海话）。"],
+    al: ["-al", "相关的、属于……的（形容词后缀）", "第 19 章 · 19.1", "如 emotional, residential, final。"],
+    ial: ["-ial", "相关的、属于……的（al 变体）", "第 19 章 · 19.1", "如 superficial, torrential。"],
+    ic: ["-ic", "相关的（学术 / 性质形容词后缀）", "第 19 章 · 19.2", "如 historic（有历史意义的）、pragmatic（务实的）、aerobic。"],
+    ous: ["-ous", "充满……的、有……特性的", "第 19 章 · 19.3", "偏拉丁抽象特质，如 mischievous（淘气的）。"],
+    ious: ["-ious", "充满……的（ous 变体）", "第 19 章 · 19.3", "如 curious（好奇的）、auspicious（吉利的）。"],
+    ful: ["-ful", "充满……的（日耳曼形容词后缀）", "第 19 章 · 19.4", "偏具体行为/情绪，如 thoughtful（体贴的）、respectful。"],
+    less: ["-less", "没有……的（与 -ful 相对）", "第 19 章 · 19.5", "如 wireless（无线的）、endless（无尽的）。"],
+    able: ["-able", "能……的、可……的", "第 19 章 · 19.6", "多接完整动词或可独立词干，如 sustainable, capable, durable。"],
+    ible: ["-ible", "能……的、可……的", "第 19 章 · 19.6", "多接拉丁词根，如 intangible（无形的）、susceptible（易感的）。"],
+    ive: ["-ive", "倾向于……的、有……作用的", "第 19 章 · 19.7", "如 conservative（保守的）、cognitive（认知的）。"],
+    ant: ["-ant", "表现……的 / 从事者", "第 19 章 · 19.8", "如 accountant, consultant。"],
+    ent: ["-ent", "表现……的、处于……状态的", "第 19 章 · 19.8", "如 confident（自信的）、diligent（勤勉的）、patient。"],
+    ish: ["-ish", "略带……的、像……的", "第 19 章 · 19.9", "如 selfish（自私的）、childish（幼稚的）。"],
+    ory: ["-ory", "与……相关的；……之处", "第 19 章 · 19.10", "如 laboratory（实验室）、respiratory（呼吸的）。"],
+    ary: ["-ary", "与……相关的；……之处", "第 19 章 · 19.10", "如 temporary（临时的）、contemporary（当代的）、anniversary。"],
+    y: ["-y", "充满……的（日耳曼形容词后缀）", "第 19 章 · 19.11", "如 rainy（下雨的）、cloudy（多云的）、windy（有风的）。"],
+    proof: ["-proof", "防……的（形容词后缀）", "第 19 章 · 19.14", "如 waterproof（防水的）、soundproof（隔音的）。"],
+    worthy: ["-worthy", "值得……的（形容词后缀）", "第 19 章 · 19.15", "如 trustworthy（值得信赖的）、noteworthy（值得关注的）。"],
+    ize: ["-ize", "使……化（动词后缀）", "第 20 章 · 20.1", "如 revitalize（使恢复活力）、modernize（使现代化）。"],
+    ate: ["-ate", "使……成为 / 给予（动词/形容词后缀）", "第 20 章 · 20.3", "如 commemorate（纪念）、considerate（体贴的）、subordinate（下属）。"],
+    ly: ["-ly", "以……方式（副词后缀）", "第 20 章 · 20.5", "如 ostensibly（表面上）、gradually（逐渐地）。"],
+    ia: ["-ia", "状态 / 病症 / 领域（名词后缀）", "医学与学术常见后缀", "如 insomnia（失眠）、phobia（恐惧症）。"],
+    ium: ["-ium", "场所 / 元素（拉丁名词后缀）", "常见场所后缀", "如 auditorium（大礼堂）、aquarium（水族馆）。"]
+  }
+};
+
+/* ==========================================================================
+   2. 12 个 DSE 核心场景与精选高频词库（含左/中/右拆词、助记与高仿例句）
+   ========================================================================== */
+const SCENES = [
+  [1, "运动与户外", "Sports & Outdoors"],
+  [2, "健康与医疗", "Health & Medicine"],
+  [3, "环境与保育", "Environment & Conservation"],
+  [4, "科技与网络", "Technology & Internet"],
+  [5, "学校与学术", "School & Academia"],
+  [6, "职场与职业", "Workplace & Careers"],
+  [7, "城市与交通", "City & Transport"],
+  [8, "性格与情绪", "Personality & Emotions"],
+  [9, "人际与社会", "Relationships & Society"],
+  [10, "文化与遗产", "Culture & Heritage"],
+  [11, "演出与媒体", "Media & Performances"],
+  [12, "动物与自然", "Animals & Nature"]
+];
+
+// 每条结构: [word, pos, ipa, meaning, sceneId, parts[[part, gloss, role]], note, example, phrase]
+const WORDS = [
+  // 1. 运动与户外
+  ["aerobic", "adj.", "/eəˈrəʊbɪk/", "有氧的", 1, [["aero-", "空气", "pre"], ["bio", "生命", "root"], ["-ic", "相关的", "suf"]], "跑步时持续吸入氧气维持体能。aerobics 指有氧健身操。", "Regular aerobic exercise strengthens cardiovascular health.", "aerobic exercise"],
+  ["waterproof", "adj.", "/ˈwɔːtəpruːf/", "防水的", 1, [["water", "水", "root"], ["-proof", "防……的", "suf"]], "后缀 -proof 接名词构成「能抵御X的」，如 soundproof（隔音的）。", "Pack a waterproof jacket in case of sudden mountain rain.", "a waterproof jacket"],
+  ["expedition", "n.", "/ˌekspəˈdɪʃn/", "探险；远征考察", 1, [["ex-", "向外", "pre"], ["ped", "脚", "root"], ["-ition", "行为/结果", "suf"]], "迈开双脚（ped）向外（ex-）走出去考察。同根：pedestrian（行人）。", "The student team joined an Arctic expedition to study climate change.", "a scientific expedition"],
+  ["instructor", "n.", "/ɪnˈstrʌktə(r)/", "教练；指导员", 1, [["in-", "向内", "pre"], ["struct", "建造", "root"], ["-or", "从事者", "suf"]], "在别人心里「建造（struct）」技能与知识的人。", "Our kayaking instructor checked everyone's life jacket before launch.", "a qualified instructor"],
+  ["adrenaline", "n.", "/əˈdrenəlɪn/", "肾上腺素", 1, [["ad-", "朝向", "pre"], ["renal", "肾的", "root"], ["-ine", "化学物质", "suf"]], "紧张或刺激时肾上腺分泌的激素，DSE 记叙文描写极限运动高频词。", "Completing the bungee jump gave me an unforgettable adrenaline rush.", "an adrenaline rush"],
+  ["semi-final", "n.", "/ˌsemiˈfaɪnl/", "半决赛", 1, [["semi-", "半", "pre"], ["fin", "终、边界", "root"], ["-al", "相关的", "suf"]], "离最终决赛（final）还有一半路程的淘汰赛。", "Our school basketball team reached the semi-final for the first time.", "reach the semi-final"],
+  ["tournament", "n.", "/ˈtʊənəmənt/", "锦标赛；联赛", 1, [["tourn", "转、轮流", "root"], ["-ment", "活动/结果", "suf"]], "多支队伍轮流对决的正式系列赛。", "Our school could organise a charity tournament to raise funds.", "organise a tournament"],
+  ["referee", "n.", "/ˌrefəˈriː/", "裁判员", 1, [["re-", "回", "pre"], ["fer", "带、裁断", "root"], ["-ee", "受委托者", "suf"]], "把争议带回规则面前裁断的人。", "A qualified referee should supervise every match to ensure fairness.", "a qualified referee"],
+  ["endurance", "n.", "/ɪnˈdjʊərəns/", "耐力；持久力", 1, [["en-", "使进入", "pre"], ["dur", "持久、硬", "root"], ["-ance", "状态", "suf"]], "词根 dur 表「持久」，同根：durable（耐用的）。", "Marathon running tests both physical endurance and mental focus.", "physical endurance"],
+  ["tripod", "n.", "/ˈtraɪpɒd/", "三脚架", 1, [["tri-", "三", "pre"], ["pod", "脚", "root"]], "希腊词根 pod（脚）+ 前缀 tri-（三）= 三条腿的支架。", "He mounted the camera on a tripod to capture the night sky.", "set up a tripod"],
+
+  // 2. 健康与医疗
+  ["prescription", "n.", "/prɪˈskrɪpʃn/", "处方；药方", 2, [["pre-", "预先", "pre"], ["script", "写", "root"], ["-ion", "结果", "suf"]], "医生预先（pre-）写下（script）的用药指示。同根：manuscript（手稿）。", "The pharmacist checked the prescription before dispensing the medicine.", "a prescription for antibiotics"],
+  ["injection", "n.", "/ɪnˈdʒekʃn/", "注射", 2, [["in-", "向内", "pre"], ["ject", "扔、送", "root"], ["-ion", "动作", "suf"]], "用针管把药液「送入（in + ject）」体内。", "Some patients feel nervous before receiving a vaccine injection.", "a vaccine injection"],
+  ["antibiotics", "n.", "/ˌæntibaɪˈɒtɪks/", "抗生素", 2, [["anti-", "反对、对抗", "pre"], ["bio", "生命（细菌）", "root"], ["-tic", "相关的", "suf"]], "专门对抗（anti-）有害微生物（bio）的药物。", "Doctors warn against overusing antibiotics for minor viral colds.", "a course of antibiotics"],
+  ["thermometer", "n.", "/θəˈmɒmɪtə(r)/", "温度计", 2, [["therm", "热", "root"], ["-meter", "测量仪", "suf"]], "词根 therm（热）+ meter（测量）= 测热仪器。", "The nurse used a digital thermometer to check the child's fever.", "a digital thermometer"],
+  ["insomnia", "n.", "/ɪnˈsɒmniə/", "失眠症", 2, [["in-", "不、无", "pre"], ["somn", "睡眠", "root"], ["-ia", "病症", "suf"]], "没有（in-）睡眠（somn）的状态。常见搭配：suffer from insomnia。", "Exam stress and late-night screen use often trigger chronic insomnia.", "suffer from insomnia"],
+  ["hypertension", "n.", "/ˌhaɪpəˈtenʃn/", "高血压", 2, [["hyper-", "过度、超高", "pre"], ["tens", "伸展、紧绷", "root"], ["-ion", "状态", "suf"]], "血压（tension）过高（hyper-）。医学学术语境常用 hyper- 代替 over-。", "A high-sodium diet increases the risk of hypertension in adults.", "prevent hypertension"],
+  ["dehydration", "n.", "/ˌdiːhaɪˈdreɪʃn/", "脱水", 2, [["de-", "去除", "pre"], ["hydr", "水", "root"], ["-ation", "过程/状态", "suf"]], "去除（de-）体内水分（hydr）。同根：hydro-electric（水力发电的）。", "Athletes must drink water regularly to avoid dehydration in summer.", "avoid dehydration"],
+  ["phobia", "n.", "/ˈfəʊbiə/", "恐惧症", 2, [["phob", "怕", "root"], ["-ia", "病症", "suf"]], "希腊词根 phob（怕），可搭配成 claustrophobia（幽闭恐惧症）。", "Severe phobia can interfere with a person's daily routine.", "overcome a phobia"],
+  ["operation", "n.", "/ˌɒpəˈreɪʃn/", "手术；运作", 2, [["oper", "工作、操作", "root"], ["-ation", "动作/过程", "suf"]], "医生在手术室进行精细操作（oper）。同根：cooperation（合作）。", "The surgeon explained the risks before the emergency operation.", "undergo an operation"],
+  ["dermatology", "n.", "/ˌdɜːməˈtɒlədʒi/", "皮肤病学；皮肤科", 2, [["derm", "皮肤", "root"], ["-ology", "……学", "suf"]], "词根 derm（皮肤）+ -ology（学科）= 皮肤科。", "She was referred to the dermatology clinic for a persistent rash.", "a dermatology clinic"],
+  ["acupuncture", "n.", "/ˈækjupʌŋktʃə(r)/", "针灸", 2, [["acu-", "针、尖", "pre"], ["punct", "点、刺", "root"], ["-ure", "行为", "suf"]], "用细针（acu-）精准刺入（punct）穴位。同根：punctual（准时的）。", "Many patients try acupuncture to relieve chronic back pain.", "traditional acupuncture"],
+  ["metabolism", "n.", "/məˈtæbəlɪzəm/", "新陈代谢", 2, [["meta-", "变化", "pre"], ["bol", "投、转换", "root"], ["-ism", "过程", "suf"]], "前缀 meta- 表「变化」，指食物在体内转化为能量的过程。", "Regular physical activity helps boost the body's metabolism.", "boost metabolism"],
+  ["unconscious", "adj.", "/ʌnˈkɒnʃəs/", "失去知觉的；无意识的", 2, [["un-", "不、失去", "pre"], ["con-", "一起", "pre"], ["sci", "知", "root"], ["-ous", "……的", "suf"]], "失去了（un-）感知（sci）的状态。注意区分 cognition（认知）与 consciousness（意识）。", "The cyclist was knocked unconscious for several minutes after the fall.", "knocked unconscious"],
+  ["symptom", "n.", "/ˈsɪmptəm/", "症状；征兆", 2, [["sym-", "一起", "pre"], ["ptom", "落、发生", "root"]], "疾病伴随出现的单个迹象；一组症状同时出现叫 syndrome（综合症）。", "A persistent cough can be an early symptom of a respiratory illness.", "an early symptom"],
+
+  // 3. 环境与保育
+  ["sustainable", "adj.", "/səˈsteɪnəbl/", "可持续的", 3, [["sus-", "在下面", "pre"], ["tain", "持、托住", "root"], ["-able", "能……的", "suf"]], "从下面托住（sus + tain）使其长久维持，DSE 议论文环保必用词。", "The council aims to promote sustainable transport across the city.", "sustainable development"],
+  ["biodegradable", "adj.", "/ˌbaɪəʊdɪˈɡreɪdəbl/", "可生物降解的", 3, [["bio-", "生命、生物", "pre"], ["de-", "向下", "pre"], ["grad", "步、级", "root"], ["-able", "可……的", "suf"]], "能被微生物（bio-）逐步分解（de-grade）的。", "Switching to biodegradable packaging helps reduce plastic waste.", "biodegradable packaging"],
+  ["biodiversity", "n.", "/ˌbaɪəʊdaɪˈvɜːsəti/", "生物多样性", 3, [["bio-", "生命、生物", "pre"], ["di-", "二、分开", "pre"], ["vers", "转", "root"], ["-ity", "性质", "suf"]], "生物（bio）向不同方向（di + vers）演化出的丰富多样性。", "Protecting local wetlands is vital for maintaining marine biodiversity.", "protect biodiversity"],
+  ["conservation", "n.", "/ˌkɒnsəˈveɪʃn/", "保育；节约保护", 3, [["con-", "一起", "pre"], ["serv", "守护", "root"], ["-ation", "行为", "suf"]], "大家一起（con-）守护（serv）自然资源与古迹。", "Wildlife conservation projects rely heavily on community support.", "wildlife conservation"],
+  ["preserve", "v.", "/prɪˈzɜːv/", "保护；保存", 3, [["pre-", "预先", "pre"], ["serv", "守护", "root"]], "提前守护好（pre + serv），以免遭到破坏。", "Strict laws are needed to preserve endangered coastal habitats.", "preserve natural habitats"],
+  ["emission", "n.", "/ɪˈmɪʃn/", "排放；排放物", 3, [["e-", "向外", "pre"], ["miss", "送、放", "root"], ["-ion", "行为/物", "suf"]], "向外（e-）释放（miss）出去的废气。常用复数 carbon emissions。", "Electric buses help cut carbon emissions in congested districts.", "reduce carbon emissions"],
+  ["degradation", "n.", "/ˌdeɡrəˈdeɪʃn/", "退化；恶化", 3, [["de-", "向下", "pre"], ["grad", "步、级", "root"], ["-ation", "过程", "suf"]], "级别一步步往下掉（de + grad）→ 环境恶化。", "Illegal dumping accelerates environmental degradation near rivers.", "environmental degradation"],
+  ["extinction", "n.", "/ɪkˈstɪŋkʃn/", "灭绝", 3, [["ex-", "向外、彻底", "pre"], ["stinct", "刺、熄灭", "root"], ["-ion", "状态", "suf"]], "物种彻底熄灭消失。与 endangered（濒危的）形成递进。", "Habitat loss puts many native species at risk of extinction.", "at risk of extinction"],
+  ["endangered", "adj.", "/ɪnˈdeɪndʒəd/", "濒危的", 3, [["en-", "使处于", "pre"], ["danger", "危险", "root"], ["-ed", "……的", "suf"]], "前缀 en- 把名词 danger 变成「处于危险之中的」。", "The nature reserve protects endangered birds during nesting season.", "endangered species"],
+  ["hydro-electric", "adj.", "/ˌhaɪdrəʊɪˈlektrɪk/", "水力发电的", 3, [["hydr", "水", "root"], ["electr", "电", "root"], ["-ic", "相关的", "suf"]], "希腊词根 hydr（水）+ electric（电）。", "Hydro-electric power provides clean renewable energy for the region.", "hydro-electric power"],
+  ["disturbance", "n.", "/dɪˈstɜːbəns/", "干扰；打扰", 3, [["dis-", "分开", "pre"], ["turb", "扰乱", "root"], ["-ance", "状态/行为", "suf"]], "词根 turb 表「扰乱」（如 turbulent 狂暴的），加 -ance 变名词。", "Human disturbance can drive wild animals away from breeding grounds.", "minimize disturbance"],
+  ["recycle", "v.", "/ˌriːˈsaɪkl/", "回收再利用", 3, [["re-", "再次", "pre"], ["cycl", "圆、轮", "root"]], "让旧物品再次（re-）进入循环（cycl）。", "Schools encourage students to recycle paper, cans and plastic bottles.", "recycle waste"],
+
+  // 4. 科技与网络
+  ["multimedia", "n./adj.", "/ˌmʌltiˈmiːdiə/", "多媒体（的）", 4, [["multi-", "多", "pre"], ["medi", "中间、媒介", "root"], ["-a", "复数尾", "suf"]], "拉丁前缀 multi-（多）+ medi（媒介）= 融合文字、图像与声音。", "Teachers use multimedia presentations to make lessons more engaging.", "multimedia resources"],
+  ["wireless", "adj.", "/ˈwaɪələs/", "无线的", 4, [["wire", "电线", "root"], ["-less", "没有……的", "suf"]], "日耳曼后缀 -less 表「没有」，与 -ful 相对。", "Free wireless internet access is available throughout the campus.", "wireless network"],
+  ["malware", "n.", "/ˈmælweə(r)/", "恶意软件", 4, [["mal-", "坏、恶", "pre"], ["ware", "制品、软件", "root"]], "malicious（恶意的）+ software（软件）的拼合词。", "Avoid clicking unknown links to protect your device from malware.", "detect malware"],
+  ["invade", "v.", "/ɪnˈveɪd/", "侵犯；入侵", 4, [["in-", "向内", "pre"], ["vad", "走、行", "root"]], "强行走进（in + vad）别人领地或私人空间。名词为 invasion。", "Tracking apps without consent seriously invade users' privacy.", "invade privacy"],
+  ["invasion", "n.", "/ɪnˈveɪʒn/", "侵犯；入侵", 4, [["in-", "向内", "pre"], ["vas", "走、行", "root"], ["-ion", "行为", "suf"]], "invade 的名词形式，常搭配 invasion of privacy（侵犯隐私）。", "Many citizens viewed the hidden cameras as an invasion of privacy.", "invasion of privacy"],
+  ["privacy", "n.", "/ˈprɪvəsi/", "隐私", 4, [["priv", "个人的、私有的", "root"], ["-acy", "状态/性质", "suf"]], "词根 priv 表「个人私有」（如 private, privilege）。", "Social media platforms must tighten rules to protect users' privacy.", "protect users' privacy"],
+  ["access", "n./v.", "/ˈækses/", "访问；使用权限", 4, [["ac-", "朝向", "pre"], ["cess", "走、让", "root"]], "ad- 在 c 前同化为 ac-，走到（ac + cess）资源面前。", "Students need a password to access the online library database.", "internet access"],
+  ["interaction", "n.", "/ˌɪntərˈækʃn/", "互动；交往", 4, [["inter-", "在……之间", "pre"], ["act", "做、行动", "root"], ["-ion", "动作", "suf"]], "人与人之间（inter-）彼此行动交流（act）。", "Excessive phone use can reduce face-to-face social interaction.", "social interaction"],
+  ["cyberbullying", "n.", "/ˈsaɪbəbʊliɪŋ/", "网络欺凌", 4, [["cyber-", "网络的", "pre"], ["bully", "欺凌", "root"], ["-ing", "行为", "suf"]], "cyber-（网络空间）+ bullying（欺凌），DSE 科技议题核心词。", "Schools should educate teenagers on how to report cyberbullying.", "prevent cyberbullying"],
+  ["virtual", "adj.", "/ˈvɜːtʃuəl/", "虚拟的；事实上的", 4, [["virtu", "力量、美德", "root"], ["-al", "相关的", "suf"]], "常见搭配 virtual reality（虚拟现实，VR）。", "Virtual reality headsets allow students to explore historical sites.", "virtual reality"],
+
+  // 5. 学校与学术
+  ["scholarship", "n.", "/ˈskɒləʃɪp/", "奖学金；学问", 5, [["scholar", "学者、学生", "root"], ["-ship", "身份/状态", "suf"]], "后缀 -ship 表身份或荣誉资格，如 leadership（领导力）。", "She won a full scholarship to study environmental science overseas.", "win a scholarship"],
+  ["enroll", "v.", "/ɪnˈrəʊl/", "报名；注册入学", 5, [["en-", "放入", "pre"], ["roll", "名册、卷", "root"]], "把名字写进（en-）名册（roll）里。", "Over two hundred students enrolled in the summer coding workshop.", "enroll in a course"],
+  ["laboratory", "n.", "/ləˈbɒrətri/", "实验室", 5, [["labor", "劳动、工作", "root"], ["-atory", "……的场所", "suf"]], "做科学实验工作的场所，简写为 lab。", "Safety goggles must be worn at all times in the chemistry laboratory.", "science laboratory"],
+  ["assignment", "n.", "/əˈsaɪnmənt/", "作业；任务", 5, [["as-", "朝向", "pre"], ["sign", "标记、指派", "root"], ["-ment", "结果", "suf"]], "老师指派（as + sign）给学生的书面任务。", "I handed in my group assignment two days before the deadline.", "complete an assignment"],
+  ["auditorium", "n.", "/ˌɔːdɪˈtɔːriəm/", "大礼堂；观众席", 5, [["aud", "听", "root"], ["-itorium", "场所", "suf"]], "大家坐在一起听（aud）演讲或演出的大场所。", "The annual Speech Day ceremony was held in the school auditorium.", "school auditorium"],
+  ["prospectus", "n.", "/prəˈspektəs/", "招生简章；说明书", 5, [["pro-", "向前", "pre"], ["spect", "看", "root"], ["-us", "名词尾", "suf"]], "让你提前展望（pro + spect）学校课程与前景的小册子。", "You can check entry requirements in the university prospectus.", "university prospectus"],
+  ["graduate", "n./v.", "/ˈɡrædʒuət/", "毕业生；毕业", 5, [["grad", "走、步", "root"], ["-uate", "使……/人", "suf"]], "走完（grad）所有年级台阶顺利毕业。", "Many university graduates hope to work in sustainable finance.", "a university graduate"],
+  ["certificate", "n.", "/səˈtɪfɪkət/", "证书；证明", 5, [["cert", "确定", "root"], ["-ificate", "证明物", "suf"]], "词根 cert 表「确定」（如 certain），用来确认资格的文件。", "Every volunteer received a certificate at the end of the programme.", "a training certificate"],
+  ["lecture", "n./v.", "/ˈlektʃə(r)/", "讲座；讲课", 5, [["lect", "读、选讲", "root"], ["-ure", "行为", "suf"]], "词根 lect 原义「挑选诵读」，引申为大学专题讲课。", "The professor gave an inspiring lecture on urban heritage.", "attend a lecture"],
+  ["plagiarism", "n.", "/ˈpleɪdʒərɪzəm/", "抄袭；剽窃", 5, [["plagiar", "剽窃", "root"], ["-ism", "行为/风气", "suf"]], "把别人文字当成自己的，学术诚信大忌。", "Universities use software to detect plagiarism in student essays.", "avoid plagiarism"],
+  ["expel", "v.", "/ɪkˈspel/", "开除；驱逐", 5, [["ex-", "向外", "pre"], ["pel", "推、驱", "root"]], "把违规者推出（ex + pel）校门。名词为 expulsion。", "The school board decided to expel the student for severe bullying.", "expel from school"],
+  ["psychology", "n.", "/saɪˈkɒlədʒi/", "心理学", 5, [["psych", "心智、灵魂", "root"], ["-ology", "……学", "suf"]], "希腊词根 psych（心智）+ -ology（学科）。", "Studying psychology helps us understand teen stress and motivation.", "educational psychology"],
+  ["extra-curricular", "adj.", "/ˌekstrəkəˈrɪkjələ(r)/", "课外的", 5, [["extra-", "在……之外", "pre"], ["curr", "跑、课程", "root"], ["-icular", "……的", "suf"]], "正课跑道（curriculum）之外（extra-）的社团与义工活动。", "Extra-curricular activities help students develop teamwork skills.", "extra-curricular activities"],
+
+  // 6. 职场与职业
+  ["corporation", "n.", "/ˌkɔːpəˈreɪʃn/", "大公司；企业法人", 6, [["corp", "身体、整体", "root"], ["-oration", "名词尾", "suf"]], "法律上把企业视作一个独立整体（corp）。同根：incorporate。", "Multinational corporations are under pressure to cut carbon waste.", "multinational corporation"],
+  ["subordinate", "n./adj.", "/səˈbɔːdɪnət/", "下属；下级的", 6, [["sub-", "在下面", "pre"], ["ordin", "秩序、等级", "root"], ["-ate", "人/……的", "suf"]], "在组织等级（ordin）中处于下方（sub-）的人。", "A good manager listens carefully to feedback from subordinates.", "a direct subordinate"],
+  ["superior", "n./adj.", "/suːˈpɪəriə(r)/", "上司；优越的", 6, [["super-", "超过、在上", "pre"], ["-ior", "较……的", "suf"]], "与 subordinate 相对，处于上方（super-）的人。", "Please report any safety hazards to your immediate superior.", "an immediate superior"],
+  ["supervisor", "n.", "/ˈsuːpəvaɪzə(r)/", "主管；督导员", 6, [["super-", "在上面", "pre"], ["vis", "看", "root"], ["-or", "从事者", "suf"]], "从上面（super-）看着（vis）工作进度的人。", "My internship supervisor gave me constructive feedback on my draft.", "internship supervisor"],
+  ["overtime", "n./adv.", "/ˈəʊvətaɪm/", "加班（时间）", 6, [["over-", "过度、超过", "pre"], ["time", "时间", "root"]], "超过（over-）正常工时（time）的工作。", "Working excessive overtime can harm employees' mental well-being.", "work overtime"],
+  ["bankrupt", "adj.", "/ˈbæŋkrʌpt/", "破产的", 6, [["bank", "长凳/银行", "root"], ["rupt", "破裂", "root"]], "词根 rupt（破裂）+ 银行 = 资金链断裂破产。同根：disrupt, interrupt。", "Several small retailers went bankrupt during the economic downturn.", "go bankrupt"],
+  ["dismiss", "v.", "/dɪsˈmɪs/", "解雇；驳回", 6, [["dis-", "分开、离开", "pre"], ["miss", "送、放", "root"]], "打发离开（dis + miss）岗位，比 sack 更正式。", "The company cannot dismiss workers without a valid legal reason.", "dismiss an employee"],
+  ["probationary", "adj.", "/prəˈbeɪʃənəri/", "试用的；考察期的", 6, [["prob", "检验、证明", "root"], ["-ation", "过程", "suf"], ["-ary", "相关的", "suf"]], "词根 prob 表「检验」（如 prove, probe），新员工接受检验的时期。", "New hires usually complete a three-month probationary period.", "probationary period"],
+  ["application", "n.", "/ˌæplɪˈkeɪʃn/", "申请；应用", 6, [["ap-", "朝向", "pre"], ["plic", "折叠、贴合", "root"], ["-ation", "行为", "suf"]], "ad- 同化为 ap-，把资料贴上去（ap + plic）提出申请。", "Submit your job application along with a tailored cover letter.", "job application"],
+  ["internship", "n.", "/ˈɪntɜːnʃɪp/", "实习（期）", 6, [["intern", "实习生", "root"], ["-ship", "身份/经历", "suf"]], "学生进入职场体验的实习身份阶段。", "A summer internship helps students explore potential career paths.", "apply for an internship"],
+  ["temporary", "adj.", "/ˈtemprəri/", "临时的；暂时的", 6, [["temp", "时间", "root"], ["-orary", "……的", "suf"]], "词根 temp 表「时间」（如 tempo, contemporary），只维持一段时间的。", "The firm hired temporary staff to handle the holiday rush.", "temporary staff"],
+  ["accountant", "n.", "/əˈkaʊntənt/", "会计师", 6, [["ac-", "向", "pre"], ["count", "计算、账目", "root"], ["-ant", "从事者", "suf"]], "后缀 -ant/-ent 既可构成形容词，也可表示「做某事的人」。", "A certified accountant audited the charity's annual financial report.", "certified accountant"],
+  ["auditor", "n.", "/ˈɔːdɪtə(r)/", "审计员；旁听生", 6, [["aud", "听", "root"], ["-itor", "从事者", "suf"]], "古代查账靠听取（aud）账目汇报来核实。", "External auditors reviewed the company's accounts for accuracy.", "external auditor"],
+  ["librarian", "n.", "/laɪˈbreəriən/", "图书馆员", 6, [["libr", "书", "root"], ["-arian", "从事者", "suf"]], "后缀 -arian/-ian 常接领域名词表专业人员（如 musician, historian）。", "The school librarian helped us find reliable sources for our project.", "school librarian"],
+
+  // 7. 城市与交通
+  ["pedestrian", "n./adj.", "/pəˈdestriən/", "行人；步行的", 7, [["ped", "脚", "root"], ["-estrian", "相关的人", "suf"]], "用双脚（ped）走路的人。常见搭配：pedestrian safety。", "Adding a zebra crossing outside the school improves pedestrian safety.", "pedestrian safety"],
+  ["intersection", "n.", "/ˌɪntəˈsekʃn/", "十字路口；交集", 7, [["inter-", "在……之间", "pre"], ["sect", "切、分", "root"], ["-ion", "结果", "suf"]], "两条道路在中间（inter-）相互切过（sect）的地方。", "Traffic lights were installed at the busy intersection near the station.", "a busy intersection"],
+  ["submarine", "n.", "/ˌsʌbməˈriːn/", "潜水艇", 7, [["sub-", "在……下面", "pre"], ["mar", "海", "root"], ["-ine", "物/……的", "suf"]], "在海面（mar）以下（sub-）航行的船只。", "Scientists used a deep-sea submarine to film rare ocean creatures.", "deep-sea submarine"],
+  ["subway", "n.", "/ˈsʌbweɪ/", "地铁；地下通道", 7, [["sub-", "在下面", "pre"], ["way", "路", "root"]], "地下的通道或铁路，港铁常用 MTR。", "Taking the subway avoids rush-hour traffic congestion.", "take the subway"],
+  ["signal", "n./v.", "/ˈsɪɡnəl/", "信号；发信号", 7, [["sign", "标记、记号", "root"], ["-al", "相关的", "suf"]], "词根 sign（标记），如 signature（签名）、significant（显著的）。", "Drivers must slow down when the traffic signal turns amber.", "traffic signal"],
+  ["collision", "n.", "/kəˈlɪʒn/", "碰撞；冲突", 7, [["col-", "一起", "pre"], ["lis", "撞击", "root"], ["-ion", "动作", "suf"]], "com- 在 l 前同化为 col-，两车撞在一起。", "Wet roads and speeding were the main causes of the collision.", "avoid a collision"],
+  ["congestion", "n.", "/kənˈdʒestʃən/", "拥堵；充血", 7, [["con-", "一起", "pre"], ["gest", "携带、堆积", "root"], ["-ion", "状态", "suf"]], "车辆全部堆积（con + gest）在路上。", "More frequent buses could ease traffic congestion during peak hours.", "ease traffic congestion"],
+  ["residential", "adj.", "/ˌrezɪˈdenʃl/", "住宅的；居住的", 7, [["re-", "回", "pre"], ["sid", "坐、定居", "root"], ["-ential", "……的", "suf"]], "词根 sid 表「坐、定居」（如 reside, president），居民居住的区域。", "Heavy trucks are banned from entering quiet residential streets at night.", "residential area"],
+  ["accommodation", "n.", "/əˌkɒməˈdeɪʃn/", "住宿；膳宿", 7, [["ac-", "向", "pre"], ["com-", "一起", "pre"], ["mod", "尺度、安排", "root"], ["-ation", "结果", "suf"]], "词根 mod（尺度），为旅客安排妥当的住处。注意双写 c 和 m。", "Booking early helped us find affordable accommodation near the venue.", "affordable accommodation"],
+
+  // 8. 性格与情绪
+  ["confident", "adj.", "/ˈkɒnfɪdənt/", "自信的；确信的", 8, [["con-", "一起、加强", "pre"], ["fid", "信、信任", "root"], ["-ent", "……的", "suf"]], "内心充满信任（con + fid）。名词为 confidence（-ent → -ence）。", "Practising her speech aloud made her feel more confident on stage.", "feel confident"],
+  ["considerate", "adj.", "/kənˈsɪdərət/", "体贴的；周到的", 8, [["con-", "一起", "pre"], ["sider", "星/审视", "root"], ["-ate", "……的", "suf"]], "consider 原义「观星仔细思量」，会替别人思量就是体贴。", "It was considerate of him to lower his volume while others studied.", "be considerate of others"],
+  ["inconsiderate", "adj.", "/ˌɪnkənˈsɪdərət/", "不体谅他人的", 8, [["in-", "不", "pre"], ["considerate", "体贴的", "root"]], "在 considerate 前加拉丁否定前缀 in-。", "Playing loud music on the train is inconsiderate to fellow passengers.", "inconsiderate behaviour"],
+  ["diligent", "adj.", "/ˈdɪlɪdʒənt/", "勤勉的；刻苦的", 8, [["di-", "分开", "pre"], ["lig", "挑选", "root"], ["-ent", "……的", "suf"]], "细致地（di-）挑选（lig）每一个细节 → 认真勤奋。", "Diligent preparation is the key to steady progress in DSE English.", "a diligent student"],
+  ["sociable", "adj.", "/ˈsəʊʃəbl/", "善于交际的；合群的", 8, [["soci", "同伴、社会", "root"], ["-able", "能……的", "suf"]], "词根 soci 表「同伴」（如 society, associate）。", "Joining school clubs is a great way to become more sociable.", "outgoing and sociable"],
+  ["pragmatic", "adj.", "/præɡˈmætɪk/", "务实的；实用主义的", 8, [["pragm", "做、行动", "root"], ["-atic", "……的", "suf"]], "关注实际行动与效果（pragm）的，DSE 议论文高频褒义词。", "We took a pragmatic approach and tested the plan in one class first.", "a pragmatic approach"],
+  ["sympathetic", "adj.", "/ˌsɪmpəˈθetɪk/", "同情的；赞同的", 8, [["sym-", "一起", "pre"], ["path", "感受", "root"], ["-etic", "……的", "suf"]], "与别人一起感受（sym + path）难过。区分 empathy（设身处地共情）。", "Teachers were sympathetic to students struggling with exam anxiety.", "be sympathetic to"],
+  ["apathetic", "adj.", "/ˌæpəˈθetɪk/", "冷漠的；无动于衷的", 8, [["a-", "缺乏、无", "pre"], ["path", "感受", "root"], ["-etic", "……的", "suf"]], "没有（a-）任何感受（path）→ 冷漠。", "Many young voters seemed apathetic about the local council election.", "apathetic about"],
+  ["conservative", "adj.", "/kənˈsɜːvətɪv/", "保守的；守旧的", 8, [["con-", "一起", "pre"], ["serv", "守护", "root"], ["-ative", "倾向……的", "suf"]], "倾向于守住（con + serv）旧有做法的。", "Older residents held a more conservative view on renovating the market.", "a conservative view"],
+  ["extroverted", "adj.", "/ˈekstrəvɜːtɪd/", "外向的", 8, [["extro-", "向外", "pre"], ["vert", "转", "root"], ["-ed", "……的", "suf"]], "能量和注意力向外（extro-）转（vert）的人。", "Extroverted students often enjoy leading group discussions.", "extroverted personality"],
+  ["introverted", "adj.", "/ˈɪntrəvɜːtɪd/", "内向的", 8, [["intro-", "向内", "pre"], ["vert", "转", "root"], ["-ed", "……的", "suf"]], "注意力向内（intro-）转（vert）的人。注意拼写是 intro- 不是 inter-。", "Introverted learners often express thoughtful ideas in written reflections.", "introverted learner"],
+  ["perseverance", "n.", "/ˌpɜːsəˈvɪərəns/", "毅力；坚持不懈", 8, [["per-", "穿过、彻底", "pre"], ["sever", "严厉、坚定", "root"], ["-ance", "状态", "suf"]], "前缀 per- 表「彻底」，从头到尾坚定不移。", "Completing the research project after two setbacks required perseverance.", "show perseverance"],
+  ["indifferent", "adj.", "/ɪnˈdɪfrənt/", "漠不关心的", 8, [["in-", "不", "pre"], ["dif-", "分开", "pre"], ["fer", "带", "root"], ["-ent", "……的", "suf"]], "觉得结果有没有区别（different）都无所谓（in-）。", "Teenagers may seem indifferent to heritage if they never visit museums.", "be indifferent to"],
+  ["mischievous", "adj.", "/ˈmɪstʃɪvəs/", "顽皮的；淘气的", 8, [["mis-", "坏、错", "pre"], ["chief", "头/达成", "root"], ["-ous", "有……特性的", "suf"]], "注意重音在第一音节，且结尾是 -vous 不是 -vious。", "The child gave a mischievous grin after hiding his brother's sneakers.", "a mischievous smile"],
+  ["curious", "adj.", "/ˈkjʊəriəs/", "好奇的", 8, [["cur", "关心、注意", "root"], ["-ious", "充满……的", "suf"]], "对周围事物充满关注（cur）的。", "Children are naturally curious about how everyday gadgets work.", "curious about"],
+
+  // 9. 人际与社会
+  ["grandparent", "n.", "/ˈɡrænpeərənt/", "祖父母；外祖父母", 9, [["grand-", "大、跨一代", "pre"], ["parent", "父母", "root"]], "前缀 grand- 接亲属词表示隔一代（向上或向下，如 grandchild）。", "Living with grandparents helps younger generations learn family traditions.", "visit grandparents"],
+  ["stepfather", "n.", "/ˈstepfɑːðə(r)/", "继父", 9, [["step-", "继亲", "pre"], ["father", "父亲", "root"]], "古英语前缀 step- 专门构成非血缘重组家庭亲属词。", "Her stepfather supported her decision to pursue fine arts.", "blended family"],
+  ["adopt", "v.", "/əˈdɒpt/", "收养；采纳", 9, [["ad-", "朝向", "pre"], ["opt", "选择", "root"]], "挑选（opt）过来（ad-）成为家人或正式方案。区分 adapt（适应）。", "The committee decided to adopt the students' recycling proposal.", "adopt a proposal"],
+  ["acquaintance", "n.", "/əˈkweɪntəns/", "熟人；认识", 9, [["ac-", "使", "pre"], ["quaint", "知晓", "root"], ["-ance", "状态/人", "suf"]], "认识（quaint）但还未深交的普通朋友。", "She greeted an old acquaintance she bumped into at the book fair.", "an old acquaintance"],
+  ["cooperation", "n.", "/kəʊˌɒpəˈreɪʃn/", "合作；配合", 9, [["co-", "一起", "pre"], ["oper", "工作", "root"], ["-ation", "行为", "suf"]], "大家一起（co-）工作（oper）。比 collaborate 更日常通用。", "Effective cooperation among team members helped us finish ahead of schedule.", "encourage cooperation"],
+  ["diversity", "n.", "/daɪˈvɜːsəti/", "多样性；多元化", 9, [["di-", "分开", "pre"], ["vers", "转", "root"], ["-ity", "性质", "suf"]], "不同背景与文化转向各自特色而共存。", "Hong Kong is celebrated for its rich cultural and culinary diversity.", "cultural diversity"],
+  ["politician", "n.", "/ˌpɒləˈtɪʃn/", "政治人物；政客", 9, [["polit", "政治、城邦", "root"], ["-ician", "专业人士", "suf"]], "希腊词根 polit（城邦治理），同根：policy（政策）、cosmopolitan。", "Politicians debated how to balance economic growth with green policies.", "local politicians"],
+
+  // 10. 文化与遗产
+  ["historic", "adj.", "/hɪˈstɒrɪk/", "有历史意义的；划时代的", 10, [["histor", "历史", "root"], ["-ic", "……的", "suf"]], "易混辨析：historic 指「具重大历史意义的」，historical 指「属于过去的/历史题材的」。", "Signing the heritage conservation accord was a historic milestone.", "a historic moment"],
+  ["legacy", "n.", "/ˈleɡəsi/", "遗产；遗留影响", 10, [["leg", "法律、委任", "root"], ["-acy", "状态/事物", "suf"]], "前人依法留给后代的物质或精神财富。", "The architect left behind a lasting legacy of sustainable public buildings.", "a lasting legacy"],
+  ["unique", "adj.", "/juːˈniːk/", "独特的；独一无二的", 10, [["uni-", "一、单", "pre"], ["-que", "形容词尾", "suf"]], "拉丁词根 uni-（一）→ 世上只有一个。", "Each historic neighbourhood has its own unique architectural character.", "unique identity"],
+  ["restore", "v.", "/rɪˈstɔː(r)/", "修复；恢复", 10, [["re-", "再次、向回", "pre"], ["stor", "安置、建立", "root"]], "让古建筑回到（re-）原本完好的状态。", "Volunteers raised funds to restore the century-old village school.", "restore a historic building"],
+  ["revitalize", "v.", "/ˌriːˈvaɪtəlaɪz/", "使恢复活力；振兴", 10, [["re-", "再次", "pre"], ["vit", "生、活", "root"], ["-alize", "使……化", "suf"]], "再次（re-）注入生命力（vit）→ 市区活化。", "Turning the disused factory into an art hub helped revitalize the district.", "revitalize a neighbourhood"],
+  ["exterior", "n./adj.", "/ɪkˈstɪəriə(r)/", "外部（的）；外观", 10, [["exter", "外面的", "root"], ["-ior", "较……的", "suf"]], "与 interior（内部）成对，常用于建筑外观描写。", "The museum preserved the building's traditional brick exterior.", "building exterior"],
+  ["commemorate", "v.", "/kəˈmeməreɪt/", "纪念；缅怀", 10, [["com-", "一起、加强", "pre"], ["mem", "记忆", "root"], ["-orate", "使……", "suf"]], "大家一起（com-）铭记（mem）重要历史事件。", "An annual exhibition is held to commemorate the founding of the school.", "commemorate an event"],
+  ["contemporary", "adj.", "/kənˈtemprəri/", "当代的；同时代的", 10, [["con-", "一起", "pre"], ["tempor", "时间", "root"], ["-ary", "……的", "suf"]], "处于同一时间（con + tempor）的 → 当代的。", "Contemporary artists often blend traditional ink painting with digital media.", "contemporary art"],
+  ["legend", "n.", "/ˈledʒənd/", "传说；传奇人物", 10, [["leg", "读", "root"], ["-end", "名词尾", "suf"]], "词根 leg 原义「应当被诵读的故事」。", "Many Mid-Autumn Festival customs originate from ancient folk legends.", "ancient legend"],
+  ["antiquities", "n.", "/ænˈtɪkwətiz/", "古物；古董文物", 10, [["antiqu", "古老的", "root"], ["-ity", "性质/物", "suf"]], "与 antique（古董）同源，常指博物馆馆藏文物。", "The gallery displays ancient antiquities recovered from local excavations.", "ancient antiquities"],
+
+  // 11. 演出与媒体
+  ["microphone", "n.", "/ˈmaɪkrəfəʊn/", "麦克风；话筒", 11, [["micro-", "小、微", "pre"], ["phon", "声音", "root"]], "把微小的（micro-）人声（phon）放大的设备。", "Speak clearly into the microphone so the back row can hear you.", "speak into a microphone"],
+  ["genre", "n.", "/ˈʒɒnrə/", "类型；流派", 11, [["gen", "生、种", "root"], ["-re", "法语名词尾", "suf"]], "词根 gen 表「种类」（如 generic, general），指文艺作品体裁。", "Documentaries are my favourite film genre because they reflect real life.", "film genre"],
+  ["animation", "n.", "/ˌænɪˈmeɪʃn/", "动画；生气", 11, [["anim", "灵魂、生命", "root"], ["-ation", "过程/结果", "suf"]], "给静止画面赋予生命（anim）。同根：animal, unanimous。", "Modern computer animation brings fantastical worlds vividly to life.", "computer animation"],
+  ["autobiography", "n.", "/ˌɔːtəbaɪˈɒɡrəfi/", "自传", 11, [["auto-", "自己", "pre"], ["bio", "生命", "root"], ["-graphy", "书写记录", "suf"]], "自己（auto-）写（graph）自己的一生（bio）。", "In her autobiography, the athlete shares how she overcame early injuries.", "write an autobiography"],
+  ["biography", "n.", "/baɪˈɒɡrəfi/", "传记", 11, [["bio", "生命", "root"], ["-graphy", "书写记录", "suf"]], "记录他人一生的传记，对比 autobiography（自传）。", "I borrowed a fascinating biography of a pioneering marine biologist.", "read a biography"],
+  ["cinematography", "n.", "/ˌsɪnəməˈtɒɡrəfi/", "电影摄影艺术", 11, [["cinema", "电影", "root"], ["-graphy", "拍摄/记录", "suf"]], "后缀 -graphy 表摄影/记录技术，从事者为 cinematographer。", "The film won awards for its breathtaking cinematography and soundtrack.", "stunning cinematography"],
+  ["viewership", "n.", "/ˈvjuːəʃɪp/", "观众人数；收视群体", 11, [["view", "观看", "root"], ["-er", "人", "suf"], ["-ship", "集合/状态", "suf"]], "后缀 -ship 接人物名词可表群体总称（如 readership 读者群）。", "Adding bilingual subtitles helped boost the channel's global viewership.", "increase viewership"],
+  ["infotainment", "n.", "/ˌɪnfəʊˈteɪnmənt/", "资讯娱乐节目", 11, [["info", "资讯", "root"], ["tainment", "娱乐", "root"]], "information（资讯）+ entertainment（娱乐）的混成词。", "Infotainment videos make complex science topics accessible to teenagers.", "an infotainment programme"],
+  ["overrated", "adj.", "/ˌəʊvəˈreɪtɪd/", "被高估的", 11, [["over-", "过度", "pre"], ["rat", "推算、评价", "root"], ["-ed", "被……的", "suf"]], "评价（rate）得过高（over-），实际体验一般。", "Some critics felt the blockbuster was overrated despite its huge box office.", "widely overrated"],
+  ["thought-provoking", "adj.", "/ˈθɔːt prəvəʊkɪŋ/", "发人深省的", 11, [["thought", "思考", "root"], ["pro-", "向前", "pre"], ["vok", "呼喊、激发", "root"], ["-ing", "……的", "suf"]], "把人的思考激发出来（pro + vok），影评/书评高分替换词。", "The documentary offered a thought-provoking look at urban food waste.", "a thought-provoking film"],
+
+  // 12. 动物与自然
+  ["aquarium", "n.", "/əˈkweəriəm/", "水族馆；鱼缸", 12, [["aqu", "水", "root"], ["-arium", "场所/容器", "suf"]], "装水（aqu）养水生生物的场所，同根：aquatic（水生的）、aquifer（含水层）。", "The school organized a field trip to the aquarium to study marine life.", "visit an aquarium"],
+  ["herbivore", "n.", "/ˈhɜːbɪvɔː(r)/", "草食动物", 12, [["herb", "草、植物", "root"], ["vor", "吃、吞", "root"]], "只吃草本植物（herb + vor）的动物。", "Giraffes and elephants are large herbivores that feed on leaves.", "plant-eating herbivore"],
+  ["carnivore", "n.", "/ˈkɑːnɪvɔː(r)/", "肉食动物", 12, [["carn", "肉", "root"], ["vor", "吃、吞", "root"]], "词根 carn（肉，如 carnival 狂欢节）+ vor（吃）。", "Tigers and sharks are apex carnivores in their respective ecosystems.", "apex carnivore"],
+  ["omnivore", "n.", "/ˈɒmnɪvɔː(r)/", "杂食动物", 12, [["omni-", "全部", "pre"], ["vor", "吃、吞", "root"]], "前缀 omni-（全部）+ vor（吃）= 植物和肉都吃。", "Bears and humans are omnivores capable of eating varied diets.", "adaptable omnivore"],
+  ["captivity", "n.", "/kæpˈtɪvəti/", "圈养；囚禁", 12, [["capt", "抓、拿", "root"], ["-ivity", "状态", "suf"]], "词根 cap/capt（抓），被抓起来关在笼中的状态。", "Animals raised in captivity often struggle to survive if released.", "in captivity"],
+  ["medieval", "adj.", "/ˌmediˈiːvl/", "中世纪的", 12, [["medi", "中间", "root"], ["ev", "时代", "root"], ["-al", "……的", "suf"]], "处于古典时代与现代中间（medi + ev）的时期。", "The museum holds a rare collection of medieval manuscripts and armour.", "medieval history"],
+  ["photography", "n.", "/fəˈtɒɡrəfi/", "摄影；摄影术", 12, [["photo", "光", "root"], ["-graphy", "记录/绘制", "suf"]], "用光线（photo）作画记录（graphy）。", "Nature photography requires patience and respect for wildlife habitats.", "digital photography"],
+  ["calligraphy", "n.", "/kəˈlɪɡrəfi/", "书法", 12, [["calli", "美", "root"], ["-graphy", "书写", "suf"]], "把文字写（graphy）得很美（calli）的艺术。", "Students practised traditional Chinese calligraphy during Culture Week.", "Chinese calligraphy"],
+  ["artifact", "n.", "/ˈɑːtɪfækt/", "人工制品；历史文物", 12, [["art", "技艺", "root"], ["fact", "做、制作", "root"]], "人类用技艺（art）制作（fact）出来的器物，英式常拼 artefact。", "Archaeologists carefully catalogued every pottery artifact found on site.", "ancient artifact"]
+];
+
+/* ==========================================================================
+   3. 《破词挑战答案册》15 道阶梯迁移题
+   ========================================================================== */
+const CHALLENGES = [
+  {
+    word: "undeniable", level: "★ CET-6",
+    sentence: "The evidence presented in court was undeniable.",
+    parts: [["un-", "不、未", "pre"], ["deni (deny)", "否认", "root"], ["-able", "能……的", "suf"]],
+    meaning: "adj. 不可否认的、显而易见的",
+    tip: "un（不）+ 能否认的 → 不可否认的。试着用它造句：It is undeniable that..."
+  },
+  {
+    word: "misnomer", level: "★★ TEM-4 / IELTS 7",
+    sentence: "Calling that meeting a 'discussion' was a misnomer — it was a lecture.",
+    parts: [["mis-", "错误地", "pre"], ["nom", "名字", "root"], ["-er", "事物", "suf"]],
+    meaning: "n. 用词不当、误称",
+    tip: "词根 nom/nym 表「名字」（同 anonymous 匿名的），用错了名字即「误称」。"
+  },
+  {
+    word: "override", level: "★ CET-6",
+    sentence: "The new regulations will override any conflicting local rules.",
+    parts: [["over-", "过度、在上面", "pre"], ["ride", "骑、驾驭", "root"]],
+    meaning: "v. 推翻、否决、凌驾于……之上",
+    tip: "骑在旧规定之上（over + ride）→ 凌驾并推翻原决定。"
+  },
+  {
+    word: "undermine", level: "★★ TEM-4 / IELTS 7",
+    sentence: "Persistent leaks gradually undermined public confidence in the agency.",
+    parts: [["under-", "在下面", "pre"], ["mine", "挖矿、挖掘", "root"]],
+    meaning: "v. 暗中破坏、逐渐削弱（基础/信心）",
+    tip: "从地基下面（under-）挖空（mine）→ 暗中削弱。写作高频动词：undermine trust。"
+  },
+  {
+    word: "precedent", level: "★ CET-6",
+    sentence: "The court's ruling sets a dangerous precedent for future privacy cases.",
+    parts: [["pre-", "在……之前", "pre"], ["ced", "走", "root"], ["-ent", "名词尾", "suf"]],
+    meaning: "n. 先例、前例",
+    tip: "先走（pre + ced）过的路径 → 先例。搭配：set a precedent。"
+  },
+  {
+    word: "multifaceted", level: "★★ TEM-4 / IELTS 7",
+    sentence: "The crisis is multifaceted and resists any single-cause explanation.",
+    parts: [["multi-", "多", "pre"], ["facet", "面、刻面", "root"], ["-ed", "具有……的", "suf"]],
+    meaning: "adj. 多方面的、多面的",
+    tip: "像钻石有多个切面（multi + facet），DSE 议论文分析复杂社会问题必用词。"
+  },
+  {
+    word: "circumvent", level: "★★ TEM-4 / IELTS 7",
+    sentence: "Some firms used shell companies to circumvent the new tax regulations.",
+    parts: [["circum-", "环绕", "pre"], ["vent", "来、走", "root"]],
+    meaning: "v. 规避、绕过（规则或障碍）",
+    tip: "从旁边绕一圈走过去（circum + vent）→ 规避法规。"
+  },
+  {
+    word: "corroborate", level: "★ CET-6",
+    sentence: "Independent witnesses corroborated the defendant's version of events.",
+    parts: [["cor-", "一起（com-同化）", "pre"], ["robor", "强壮（同 robust）", "root"], ["-ate", "使……", "suf"]],
+    meaning: "v. 证实、确证",
+    tip: "多份独立证据聚在一起互相加强（cor + robor）→ 确证。"
+  },
+  {
+    word: "synergy", level: "★★ TEM-4 / IELTS 7",
+    sentence: "The merger is expected to create significant operational synergy.",
+    parts: [["syn-", "一起（希腊）", "pre"], ["erg", "能量、工作", "root"], ["-y", "状态", "suf"]],
+    meaning: "n. 协同效应（1+1 > 2 的合力）",
+    tip: "能量汇合在一起（syn + erg），商业与团队合作高频词。"
+  },
+  {
+    word: "neologism", level: "★★ TEM-4 / IELTS 7",
+    sentence: "'Selfie' was once a neologism; now it appears in nearly every dictionary.",
+    parts: [["neo-", "新", "pre"], ["log", "词语、说", "root"], ["-ism", "名词尾", "suf"]],
+    meaning: "n. 新造词、新语",
+    tip: "新（neo-）造出来的词（log），如 infotainment, cyberbullying。"
+  },
+  {
+    word: "microcosm", level: "★★ TEM-4 / IELTS 7",
+    sentence: "The neighborhood serves as a microcosm of the city's economic divide.",
+    parts: [["micro-", "小、微观", "pre"], ["cosm", "世界、秩序", "root"]],
+    meaning: "n. 微观世界、缩影",
+    tip: "微型小世界（micro + cosm），反义词为 macrocosm（宏观世界）。"
+  },
+  {
+    word: "intangible", level: "★★ TEM-4 / IELTS 7",
+    sentence: "Brand reputation is an intangible asset that takes decades to build.",
+    parts: [["in-", "不", "pre"], ["tang", "触", "root"], ["-ible", "能……的", "suf"]],
+    meaning: "adj. 无形的、不可触知的",
+    tip: "摸（tang）不到（in-）的 → 无形的。反义词：tangible（有形的）。"
+  },
+  {
+    word: "engender", level: "★★ TEM-4 / IELTS 7",
+    sentence: "The crisis engendered widespread distrust of public institutions.",
+    parts: [["en-", "使……", "pre"], ["gender (gen)", "生、产生", "root"]],
+    meaning: "v. 引起、产生（情绪、观点或局面）",
+    tip: "使某种情绪或变化诞生（en + gen），写作中可高级替换 cause。"
+  },
+  {
+    word: "susceptible", level: "★ CET-6",
+    sentence: "Older adults are particularly susceptible to seasonal flu complications.",
+    parts: [["sus-", "在下面", "pre"], ["cept", "拿、抓", "root"], ["-ible", "能……的", "suf"]],
+    meaning: "adj. 易受影响的、易感的",
+    tip: "在下面很容易被抓住（sus + cept）→ 易受……影响（be susceptible to）。"
+  },
+  {
+    word: "mitigate", level: "★★ TEM-4 / IELTS 7",
+    sentence: "The new policy aims to mitigate the impact of rising fuel costs.",
+    parts: [["mitig", "柔和、减轻", "root"], ["-ate", "使……", "suf"]],
+    meaning: "v. 减轻、缓和（危害或痛苦）",
+    tip: "DSE 议论文「提出解决建议」高分动词：mitigate the negative impact。"
+  }
+];
+
+/* ==========================================================================
+   4. 状态管理与辅助工具
+   ========================================================================== */
+const labels = {
+  home:["学习首页","home"], test:["词汇摸底","test"], study:["学习与复习","layers"],
+  words:["全部词卡","book"], output:["写作与口语","pen"], plan:["复习计划","calendar"]
+};
+const mobileLabels = {home:"首页",test:"摸底",study:"学习",words:"词卡",output:"输出",plan:"计划"};
+const iconPaths = {
+  home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/>',
+  test:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2m-6 7 2 2 4-4m-6 8h6"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  book:'<path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',
+  pen:'<path d="m14 6 4 4M4 20l4-1L20 7l-4-4L4 15l-1 6 5-2M13 21h8"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>',
+  sound:'<path d="M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v3m-4 0h8"/>',
+  restart:'<path d="M4 10a8 8 0 1 1 1 8m-1-8V4m0 6h6"/>',
+  spark:'<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/>'
+};
+const icon = (name) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${iconPaths[name]}</svg>`;
+const el = (s) => document.querySelector(s);
+const main = el("#main");
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const normal = (v) => String(v).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const dayLength = 86400000;
+const day = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / dayLength);
+const dateKey = (n) => new Date(n * dayLength).toISOString().slice(0,10);
+const shortDate = (n) => new Intl.DateTimeFormat("zh-Hans",{month:"long",day:"numeric",timeZone:"UTC"}).format(n*dayLength);
+const longDate = () => new Intl.DateTimeFormat("zh-Hans",{month:"long",day:"numeric",weekday:"long"}).format(new Date());
+
+const storeKey = "dse-etymology-lab-v2";
+const empty = () => ({cards:{}, test:null, plan:{deadline:day()+69,reserve:7}, output:{}, drafts:{}, mnemonics:{}});
+let saved;
+try { saved = JSON.parse(localStorage.getItem(storeKey)); } catch { saved = null; }
+let state = saved && saved.plan && saved.cards ? {...empty(),...saved} : empty();
+
+let toastTimeout;
+let activePage = "";
+let session = null;
+let quiz = null;
+let drill = null;
+let wordFilter = {q:"", scene:0, status:"", onlyParts:false, page:0};
+let outputView = {mode:"write", scene:3, targets:[], feedback:""};
+let take = {timer:null};
+const intervals = [1,3,7,14,30];
+const sceneMap = new Map(SCENES.map((s) => [s[0],s]));
+const sceneIds = new Map(SCENES.map((s) => [s[0],[]]));
+WORDS.forEach((w,i) => sceneIds.get(w[4])?.push(i));
+
+function toast(msg) {
+  const t = el("#toast");
+  clearTimeout(toastTimeout);
+  t.hidden = false;
+  t.textContent = msg;
+  toastTimeout = setTimeout(() => { t.hidden = true; }, 3400);
+}
+function persist() {
+  try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch {}
+}
+persist();
+
+function button(label,action,style="primary",value="",symbol="") {
+  return `<button type="button" class="btn ${style}" data-act="${action}"${value === "" ? "" : ` data-value="${esc(value)}"`}>${symbol ? icon(symbol) : ""}${label}</button>`;
+}
+function link(label,href,style="secondary",symbol="") {
+  return `<a class="btn ${style}" href="${href}">${symbol ? icon(symbol) : ""}${label}</a>`;
+}
+function heading(title,desc="",eyebrow="") {
+  return `<header class="page-head">${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}<h1>${title}</h1>${desc ? `<p>${desc}</p>` : ""}</header>`;
+}
+function stat(label,num,extra="") {
+  return `<div class="stat"><div class="stat-label">${label}</div><b>${num}</b>${extra ? `<small>${extra}</small>` : ""}</div>`;
+}
+
+const studied = () => Object.keys(state.cards).length;
+const solid = () => Object.values(state.cards).filter((x) => x.stage >= 4).length;
+const used = () => Object.values(state.output).filter((x) => x.w && x.s).length;
+const dueIds = () => Object.entries(state.cards).filter(([,r]) => r.due <= day())
+  .sort((a,b) => (a[1].due-b[1].due) || (a[1].stage-b[1].stage)).map(([i]) => +i);
+const introducedToday = () => Object.values(state.cards).filter((r) => r.first === day()).length;
+const reviewedToday = () => Object.values(state.cards).filter((r) => r.last === day() && r.first !== day()).length;
+
+function planInfo() {
+  const remaining = WORDS.length - studied();
+  const studyEnd = state.plan.deadline - state.plan.reserve;
+  const days = Math.max(0, studyEnd - day() + 1);
+  const todayDone = introducedToday();
+  const target = days ? Math.ceil((remaining + todayDone) / days) : 0;
+  const next = days ? Math.min(remaining, Math.max(0, target - todayDone)) : 0;
+  return {remaining, studyEnd, days, target, next, todayDone, late:!days && remaining>0};
+}
+function status(i) {
+  const r = state.cards[i];
+  if (!r) return ["未学","neutral"];
+  if (r.due <= day()) return ["到期","warn"];
+  if (r.stage >= 4) return ["较稳固",""];
+  return ["复习中","neutral"];
+}
+function newIds() {
+  const missed = state.test ? state.test.results.filter((r) => !r[2]).map((r) => r[0]) : [];
+  const priorities = [...new Set(missed)].filter((i) => !state.cards[i]);
+  const seen = new Set(priorities);
+  return priorities.concat(WORDS.map((_,i) => i).filter((i) => !state.cards[i] && !seen.has(i)));
+}
+function setHash(h) {
+  if (location.hash.slice(1) !== h) location.hash = h;
+  else render();
+}
+
+/* ==========================================================================
+   5. 语音合成（内置 Web Speech API，支持正常与慢速朗读）
+   ========================================================================== */
+function speakText(text, slow=false) {
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+    toast("当前浏览器不支持语音合成，请检查系统设置。");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = slow ? 0.72 : 0.98;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ==========================================================================
+   6. 核心组件：左 / 中 / 右 三色积木拆词与手册反查
+   ========================================================================== */
+function normalizeRole(token, roleHint, idx, total) {
+  if (roleHint === "pre" || roleHint === "root" || roleHint === "suf") {
+    return {
+      role: roleHint,
+      label: roleHint === "pre" ? "左 · 前缀" : roleHint === "suf" ? "右 · 后缀" : "中 · 词根"
+    };
+  }
+  const raw = String(token || "").trim();
+  const clean = raw.replace(/^-+|-+$/g, "").toLowerCase();
+  if (raw.endsWith("-") && !raw.startsWith("-")) return {role:"pre", label:"左 · 前缀"};
+  if (raw.startsWith("-") && !raw.endsWith("-")) return {role:"suf", label:"右 · 后缀"};
+  if (total > 1 && idx === 0 && AFFIX_DICT.p[clean]) return {role:"pre", label:"左 · 前缀"};
+  if (total > 1 && idx === total - 1 && AFFIX_DICT.s[clean]) return {role:"suf", label:"右 · 后缀"};
+  return {role:"root", label:"中 · 词根"};
+}
+
+function lookupAffix(token, role) {
+  const clean = String(token || "").split("(")[0].trim().replace(/^-+|-+$/g, "").toLowerCase();
+  if (role === "pre" && AFFIX_DICT.p[clean]) return {kind:"前缀", data:AFFIX_DICT.p[clean]};
+  if (role === "suf" && AFFIX_DICT.s[clean]) return {kind:"后缀", data:AFFIX_DICT.s[clean]};
+  if (AFFIX_DICT.r[clean]) return {kind:"词根", data:AFFIX_DICT.r[clean]};
+  if (AFFIX_DICT.p[clean]) return {kind:"前缀", data:AFFIX_DICT.p[clean]};
+  if (AFFIX_DICT.s[clean]) return {kind:"后缀", data:AFFIX_DICT.s[clean]};
+  return null;
+}
+
+function partHtml(parts, interactive=true) {
+  if (!parts || !parts.length) return "";
+  const total = parts.length;
+  const legend = `<div class="parts-legend">
+    <span><i style="background:#4f46e5"></i>左 · 前缀</span>
+    <span><i style="background:#d97706"></i>中 · 词根</span>
+    <span><i style="background:#059669"></i>右 · 后缀</span>
+    ${interactive ? '<span>· 点击积木反查手册</span>' : ''}
+  </div>`;
+  const blocks = parts.map((item, idx) => {
+    const [w, g, roleHint] = item;
+    const info = normalizeRole(w, roleHint, idx, total);
+    const plus = idx > 0 ? '<span class="part-plus" aria-hidden="true">+</span>' : '';
+    const inner = `<span class="part-role">${info.label}</span><b lang="en">${esc(w)}</b>${g?`<small>${esc(g)}</small>`:""}`;
+    if (interactive) {
+      return `${plus}<button type="button" class="part is-${info.role}" data-act="inspect-part" data-value="${esc(w)}|${info.role}|${esc(g||'')}">${inner}</button>`;
+    }
+    return `${plus}<span class="part is-${info.role}">${inner}</span>`;
+  }).join("");
+  return `${legend}<div class="parts">${blocks}</div><div class="part-inspector" data-part-inspector hidden></div>`;
+}
+
+function showPartDetail(btn) {
+  const [token, role, inlineGloss] = (btn.dataset.value || "").split("|");
+  const container = btn.closest(".card, .sheet, .panel");
+  if (!container) return;
+  container.querySelectorAll(".part.active").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  const box = container.querySelector("[data-part-inspector]");
+  if (!box) return;
+  const hit = lookupAffix(token, role);
+  const clean = token.split("(")[0].trim().replace(/^-+|-+$/g, "").toLowerCase();
+  const peers = WORDS.map((w, idx) => ({idx, w})).filter(({w}) =>
+    w[5]?.some(([pt]) => pt.split("(")[0].trim().replace(/^-+|-+$/g, "").toLowerCase() === clean)
+  ).slice(0, 6);
+
+  box.hidden = false;
+  box.innerHTML = `<div class="part-inspector-head">
+      <div>
+        <b lang="en" style="font-size:1.05rem">${esc(token)}</b>
+        ${hit ? `<span class="tag">${esc(hit.kind)} · ${esc(hit.data[2])}</span>` : '<span class="tag neutral">构词零件</span>'}
+      </div>
+      <button type="button" class="link" data-act="close-part-inspector">收起</button>
+    </div>
+    <p><b>核心释义：</b>${esc(hit ? hit.data[1] : (inlineGloss || "结合词根与语境理解"))}</p>
+    ${hit && hit.data[3] ? `<p class="small muted" style="margin-top:4px">💡 <b>手册精讲：</b>${esc(hit.data[3])}</p>` : ""}
+    ${peers.length ? `<div class="chips" style="margin-top:9px"><span class="small muted">同零件词族：</span>${peers.map(({idx,w})=>
+      `<button type="button" class="pill" data-act="word-open" data-value="${idx}"><span lang="en">${esc(w[0])}</span> · ${esc(w[3].split("；")[0])}</button>`).join("")}</div>` : ""}`;
+}
+
+function wordsLike(i) {
+  const targetParts = new Set(WORDS[i][5].map((p) => p[0].split("(")[0].trim().replace(/^-+|-+$/g, "").toLowerCase()).filter((s) => s.length >= 3));
+  if (!targetParts.size) return [];
+  const res = [];
+  WORDS.forEach((w, idx) => {
+    if (idx === i) return;
+    const hit = w[5].some((p) => targetParts.has(p[0].split("(")[0].trim().replace(/^-+|-+$/g, "").toLowerCase()));
+    if (hit) res.push(idx);
+  });
+  return res.slice(0, 5);
+}
+
+/* ==========================================================================
+   7. 导航与视图渲染
+   ========================================================================== */
+function updateChrome(page) {
+  const mnav = el("#mobile-nav");
+  if (mnav) mnav.innerHTML = Object.entries(labels).map(([route,[,glyph]]) =>
+    `<a href="#${route}"${page===route ? ' aria-current="page"' : ""}>${icon(glyph)}<span>${mobileLabels[route]}</span></a>`).join("");
+  el("#nav").innerHTML = Object.entries(labels).map(([route,[label,glyph]]) =>
+    `<a href="#${route}" class="nav-link"${page===route ? ' aria-current="page"' : ""}>${icon(glyph)}<span>${label}</span></a>`).join("");
+  el("#today").textContent = longDate();
+  el("#crumb").innerHTML = `DSE Etymology <b>${labels[page][0]}</b>`;
+  el("#side-count").textContent = `${studied()} / ${WORDS.length}`;
+  el("#side-meter").style.width = `${studied()/WORDS.length*100}%`;
+}
+
+function render() {
+  const [requested, arg] = (location.hash.slice(1) || "home").split("/");
+  const page = Object.hasOwn(labels, requested) ? requested : "home";
+  const changed = activePage !== page;
+  activePage = page;
+  updateChrome(page);
+  if (page === "home") renderHome();
+  if (page === "test") renderTest();
+  if (page === "study") renderStudy();
+  if (page === "words") {
+    if (arg !== undefined) {
+      const num = Number(arg);
+      wordFilter.scene = sceneMap.has(num) ? num : 0;
+    }
+    renderWords();
+  }
+  if (page === "output") renderOutput();
+  if (page === "plan") renderPlan();
+  if (changed) {
+    window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+  }
+}
+
+/* --- 7.1 首页 --- */
+function renderHome() {
+  const info = planInfo();
+  const due = dueIds().length;
+  const featured = [1, 2, 3, 4, 5, 6, 7, 8, 10];
+  main.innerHTML = `
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">DSE 英文 × 词根词缀完全手册</p>
+        <h1 id="hero-title">你不是在背单词，你是在拆零件。</h1>
+        <p>把 DSE 场景高频词拆成「左·前缀 + 中·词根 + 右·后缀」三色积木。点开任意单词即可互动拆解、反查词源并用进作文口语。</p>
+        <div class="row">
+          ${button("开始今日学习","daily","accent","","layers")}
+          ${link("浏览全部词卡","#words","lightline","book")}
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-layer"></div>
+        <div class="art-card">
+          <small>MORPHOLOGY LAB</small>
+          <div class="art-word"><span class="p-pre">sus</span>·tain·<span class="p-suf">able</span></div>
+          <em>在下面 + 托住 + 能……的</em>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="学习进度">
+      ${stat("精选词卡", WORDS.length, "12 大场景")}
+      ${stat("已经学习", studied(), "张")}
+      ${stat("记忆较稳固", solid(), "张")}
+      ${stat("写说都用过", used(), "张")}
+    </section>
+
+    <div class="two">
+      <section class="panel">
+        <h2>今日学习节奏</h2>
+        <p class="subhead">先回想旧词，再拆新词，最后造一句用出去。</p>
+        <div class="task"><span class="task-icon">${icon("clock")}</span><span>到期间隔复习</span><span>${due} 张</span></div>
+        <div class="task"><span class="task-icon">${icon("book")}</span><span>今日新词进度</span><span>${info.late ? "重设日期" : `${info.todayDone} / ${info.target} 张`}</span></div>
+        <div class="task"><span class="task-icon">${icon("spark")}</span><span>破词挑战迁移题</span><span>15 题</span></div>
+        <div class="row">
+          ${button("进入今日学习","daily","primary")}
+          ${button("破词小挑战","drill-start","secondary","","spark")}
+        </div>
+      </section>
+      <section class="panel">
+        <h2>我的备考计划</h2>
+        <p class="subhead">目标日期 ${shortDate(state.plan.deadline)}</p>
+        <div class="schedule-row"><span>剩余未学新词</span><strong>${info.remaining} 张</strong></div>
+        <div class="schedule-row"><span>距首轮学完还剩</span><strong>${info.days} 天</strong></div>
+        <div class="schedule-row"><span>考前集中复习期</span><strong>${state.plan.reserve} 天</strong></div>
+        <div class="row" style="margin-top:13px">${link("调整目标日期","#plan")}${link("12 题词汇摸底","#test")}</div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="spread"><h2>按 DSE 场景拆词</h2><a class="link" href="#words/0">查看全部词卡</a></div>
+      <div class="tile-grid">
+        ${featured.map((id) => {
+          const s = sceneMap.get(id);
+          return `<a class="tile" href="#words/${id}"><h3>${s[1]}</h3><p class="eng">${s[2]} · ${sceneIds.get(id).length} 词</p></a>`;
+        }).join("")}
+      </div>
+    </section>`;
+}
+
+/* --- 7.2 全部词卡与左/中/右三色拆词 --- */
+function selectScenes(value, all=true) {
+  return `${all ? `<option value="0"${value===0?" selected":""}>所有 DSE 场景</option>` : ""}${SCENES.map(([i,n]) =>
+    `<option value="${i}"${i===value?" selected":""}>${n}</option>`).join("")}`;
+}
+
+function renderWords() {
+  main.innerHTML = `${heading("全部词卡",`共 ${WORDS.length} 个 DSE 高频词，全部配备左/中/右三色拆词。点击任意单词弹出拆解抽屉。`)}
+    <section aria-label="筛选词卡">
+      <div class="bar">
+        <label class="field-wrap"><span class="field-label">搜索英文、中文或词根</span><input class="field" id="word-search" type="search" placeholder="例如 sustainable / vis / 可持续" value="${esc(wordFilter.q)}"></label>
+        <label class="field-wrap"><span class="field-label">DSE 场景</span><select id="word-scene" class="select">${selectScenes(wordFilter.scene)}</select></label>
+        <label class="field-wrap"><span class="field-label">掌握状态</span><select id="word-status" class="select">
+          ${[["","全部状态"],["new","未学"],["due","到期"],["solid","较稳固"],["used","写说已用"]].map(([v,l]) =>
+            `<option value="${v}"${wordFilter.status===v?" selected":""}>${l}</option>`).join("")}</select></label>
+      </div>
+      <div class="spread section" style="margin:10px 0">
+        <p class="small muted" id="filter-count" aria-live="polite"></p>
+        ${button("练当前筛选词组","study-filter","secondary","","layers")}
+      </div>
+      <div id="word-list" class="word-list"></div>
+      <div id="word-pager" class="row pager"></div>
+    </section>`;
+  updateWords();
+}
+
+function filterWords() {
+  const raw = wordFilter.q.trim().toLowerCase();
+  const q = normal(raw);
+  return (wordFilter.scene ? sceneIds.get(wordFilter.scene) : WORDS.map((_,i) => i)).filter((i) => {
+    const w = WORDS[i], r = state.cards[i];
+    if (raw) {
+      const hitText = w[3].includes(raw) || (q && normal(w[0]).includes(q)) ||
+        w[5].some(([pt, gl]) => normal(pt).includes(q) || gl.includes(raw));
+      if (!hitText) return false;
+    }
+    switch (wordFilter.status) {
+      case "new": return !r;
+      case "due": return r && r.due <= day();
+      case "solid": return r && r.stage >= 4;
+      case "used": return state.output[i]?.w && state.output[i]?.s;
+      default: return true;
+    }
+  });
+}
+
+function updateWords() {
+  const items = filterWords();
+  const step = 25;
+  const pages = Math.max(1, Math.ceil(items.length / step));
+  wordFilter.page = Math.min(wordFilter.page, pages - 1);
+  const visible = items.slice(wordFilter.page * step, (wordFilter.page + 1) * step);
+  el("#filter-count").textContent = `找到 ${items.length} 张词卡${wordFilter.scene ? ` · ${sceneMap.get(wordFilter.scene)[1]}` : ""}`;
+  el("#word-list").innerHTML = visible.length ? visible.map((i) => {
+    const [w, posTag, ipa, meaning, sceneId, parts] = WORDS[i];
+    const [stText, stStyle] = status(i);
+    const formula = parts.map((p) => p[0]).join(" + ");
+    return `<div class="word-row">
+      <button type="button" class="btn icon quiet" data-act="audio" data-value="${i}" aria-label="听 ${esc(w)} 发音">${icon("sound")}</button>
+      <button type="button" class="word-link" data-act="word-open" data-value="${i}">
+        <b lang="en">${esc(w)} <span class="small muted" style="font-weight:400">${esc(ipa)}</span></b>
+        <small>${esc(meaning)} · <span style="color:var(--green);font-weight:600">${esc(formula)}</span></small>
+      </button>
+      <div class="word-tags">
+        <span class="tag ${stStyle}">${stText}</span>
+        <span class="tag neutral">${esc(sceneMap.get(sceneId)[1])}</span>
+      </div>
+    </div>`;
+  }).join("") : `<p class="panel">没有符合条件的卡片，试试换个关键词或筛选条件。</p>`;
+
+  el("#word-pager").innerHTML = pages > 1 ? `
+    ${wordFilter.page ? button("上一页","word-pages","secondary",-1) : ""}
+    <span class="small muted">${wordFilter.page + 1} / ${pages} 页</span>
+    ${wordFilter.page + 1 < pages ? button("下一页","word-pages","secondary",1) : ""}` : "";
+}
+
+function openWordSheet(i) {
+  const [w, posTag, ipa, meaning, sceneId, parts, note, example, phrase] = WORDS[i];
+  const related = wordsLike(i);
+  const [stText, stStyle] = status(i);
+  let backdrop = el("#word-sheet-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "word-sheet-backdrop";
+    backdrop.className = "sheet-backdrop";
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) { closeWordSheet(); return; }
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      if (btn.dataset.act === "inspect-part") showPartDetail(btn);
+      else if (btn.dataset.act === "close-part-inspector") {
+        const box = backdrop.querySelector("[data-part-inspector]");
+        if (box) box.hidden = true;
+        backdrop.querySelectorAll(".part.active").forEach((b) => b.classList.remove("active"));
+      } else if (btn.dataset.act === "close-sheet") closeWordSheet();
+      else if (btn.dataset.act === "study-single") { closeWordSheet(); begin([+btn.dataset.value]); }
+      else actions[btn.dataset.act]?.(btn.dataset.value);
+    });
+    document.body.appendChild(backdrop);
+  }
+  backdrop.hidden = false;
+  backdrop.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(w)} 拆词详情">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="sheet-close" data-act="close-sheet" aria-label="关闭">×</button>
+    <div class="row" style="margin-bottom:6px">
+      <span class="tag">${esc(sceneMap.get(sceneId)[1])}</span>
+      <span class="tag ${stStyle}">${stText}</span>
+      <span class="tag neutral">${esc(posTag)}</span>
+    </div>
+    <h2 class="word-title" lang="en" style="margin:4px 0 4px">${esc(w)}</h2>
+    <p class="small muted eng" style="margin-bottom:6px">${esc(ipa)}</p>
+    <p class="gloss" style="margin-bottom:12px">${esc(meaning)}</p>
+    <div class="row" style="margin-bottom:14px">
+      ${button("听发音","audio","quiet",i,"sound")}
+      ${button("慢速听","slow","secondary",i)}
+      ${button("加入练习","study-single","primary",i,"layers")}
+    </div>
+    <h3 style="margin-top:6px">左 / 中 / 右 零件拆解</h3>
+    ${partHtml(parts, true)}
+    <div class="soft-box">
+      <h3>词源与助记</h3>
+      <p>${esc(note)}</p>
+    </div>
+    <div class="soft-box">
+      <h3>DSE 高仿例句 · <span lang="en">${esc(phrase)}</span></h3>
+      <p class="example eng" lang="en">${esc(example)}</p>
+    </div>
+    ${related.length ? `<div class="chips" style="margin-top:12px"><span class="small muted">同词根/词缀延伸：</span>${related.map((j) =>
+      `<button class="pill" type="button" data-act="word-open" data-value="${j}"><span lang="en">${esc(WORDS[j][0])}</span> · ${esc(WORDS[j][3].split("；")[0])}</button>`).join("")}</div>` : ""}
+  </div>`;
+  document.body.style.overflow = "hidden";
+}
+
+function closeWordSheet() {
+  const backdrop = el("#word-sheet-backdrop");
+  if (backdrop) backdrop.hidden = true;
+  document.body.style.overflow = "";
+}
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWordSheet(); });
+
+/* --- 7.3 学习与间隔复习 + 破词挑战 --- */
+function begin(indices, kind="spot") {
+  const queue = Array.from(new Set(indices));
+  if (!queue.length) { toast("这一组暂时没有待学卡片。"); return; }
+  drill = null;
+  session = {
+    kind, queue, pos:0, seen:new Set(), retries:{}, hint:false, reveal:false,
+    reverse:Boolean(state.cards[queue[0]] && state.cards[queue[0]].stage % 2 === 0),
+    spell:"", guess:""
+  };
+  setHash("study");
+}
+function daily() {
+  const due = dueIds();
+  const info = planInfo();
+  const next = newIds().slice(0, Math.min(25, info.next));
+  if (!due.length && !next.length) {
+    setHash(info.late ? "plan" : "study");
+    if (!info.late) toast("今日卡片已完成！可以去练写作或口语。");
+    return;
+  }
+  begin(due.slice(0, 25).concat(next), "daily");
+}
+function grade(rating) {
+  if (!session?.reveal) return;
+  const i = session.queue[session.pos];
+  const formerly = state.cards[i];
+  const now = day();
+  const r = {...(formerly ?? {stage:0, due:now, first:now, last:now})};
+  r.last = now;
+  if (rating === "again" || rating === "hard") {
+    r.stage = rating === "again" ? 0 : Math.max(0, r.stage - 1);
+    r.due = now + 1;
+  } else if (!formerly) {
+    r.due = now + 1;
+  } else if (formerly.due <= now && formerly.last < now) {
+    r.stage = Math.min(intervals.length - 1, r.stage + 1);
+    r.due = now + intervals[r.stage];
+  }
+  if (rating === "again" && (session.retries[i] ?? 0) < 2) {
+    session.retries[i] = (session.retries[i] ?? 0) + 1;
+    session.queue.push(i);
+  }
+  session.seen.add(i);
+  state.cards[i] = r;
+  session.pos++;
+  session.hint = false;
+  session.reveal = false;
+  session.spell = "";
+  session.guess = "";
+  const next = state.cards[session.queue[session.pos]];
+  session.reverse = Boolean(next && (next.stage % 2 === 0 || session.retries[session.queue[session.pos]]));
+  persist();
+  updateChrome("study");
+  renderStudy();
+}
+
+function renderStudy() {
+  if (drill) { showDrill(); return; }
+  if (!session) {
+    const info = planInfo();
+    const due = dueIds().length;
+    main.innerHTML = `<div class="readable">
+      ${heading("学习与复习","先看零件猜词义，再揭晓核对。通过跨天间隔回想巩固长期记忆。")}
+      <div class="two">
+        <section class="panel">
+          <h2>到期复习</h2>
+          <p class="subhead">当前有 ${due} 张到期卡，穿插正反双向回想。</p>
+          ${due ? button("开始到期复习","due","primary","","clock") : `<span class="tag">目前没有到期卡</span>`}
+        </section>
+        <section class="panel">
+          <h2>今日新词</h2>
+          <p class="subhead">${info.late ? "目标日期已到，请先在计划页调整。" : `今日已完成 ${info.todayDone} / ${info.target} 张。`}</p>
+          ${info.next ? button("学今日新词","new","primary","","book") : link("查看复习计划","#plan")}
+        </section>
+      </div>
+      <section class="panel stack">
+        <h2>破词小挑战（15 题）</h2>
+        <p class="subhead">精选《破词挑战答案册》CET-6 至 IELTS 8-9 真实考词，先看例句和三色拆词线索推理，再翻牌验证。</p>
+        ${button("开始破词挑战","drill-start","secondary","","spark")}
+      </section>
+    </div>`;
+    return;
+  }
+  if (session.pos >= session.queue.length) {
+    const learned = session.seen.size;
+    main.innerHTML = `<div class="readable">
+      ${heading("本轮练习完成！","趁热打铁，把刚学到的词根词缀用到自己的句子里。")}
+      <div class="panel">
+        <div class="result-grid" style="margin-top:0">
+          ${stat("本轮学习", learned, "张")}
+          ${stat("剩余到期", dueIds().length, "张")}
+          ${stat("累计已学", studied(), "张")}
+        </div>
+        <div class="row">
+          ${button("用本轮词练写作/口语","output-session","primary","","pen")}
+          ${button("返回学习首页","session-end","secondary")}
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const i = session.queue[session.pos];
+  const [w, posTag, ipa, meaning, sceneId, parts, note, example, phrase] = WORDS[i];
+  const title = session.reverse && !session.reveal ? meaning : w;
+  const label = session.kind === "due" ? "到期复习" : session.kind === "daily" ? "今日学习" : "词卡练习";
+  const score = session.spell === "correct" ? "拼写完全正确！" : session.spell === "wrong" ? "拼写还没对上，可再试或直接揭晓对照。" : "";
+
+  main.innerHTML = `<div class="review-wrap">
+    <div class="spread review-meta">
+      <span class="tag">${label} · ${sceneMap.get(sceneId)[1]}</span>
+      <div class="row"><b>${session.pos + 1} / ${session.queue.length}</b>${button("退出本轮","session-end","secondary")}</div>
+    </div>
+    <div class="meter" style="margin-bottom:12px"><span style="width:${session.pos / session.queue.length * 100}%"></span></div>
+    <article class="panel card">
+      <div class="word-head">
+        <h1 class="word-title" lang="${session.reverse && !session.reveal ? "zh-Hans" : "en"}">${esc(title)}</h1>
+        ${session.reverse && !session.reveal ? "" : `<div class="row">${button("听发音","audio","quiet",i,"sound")}${button("慢速听","slow","secondary",i)}</div>`}
+      </div>
+      ${session.reveal ? `
+        <p class="gloss">${esc(meaning)} <span class="tag neutral">${esc(posTag)}</span></p>
+        <p class="small muted eng">${esc(ipa)}</p>
+        <h3 style="margin-top:12px">左 / 中 / 右 零件拆解</h3>
+        ${partHtml(parts, true)}
+        <div class="soft-box"><h3>词源与助记</h3><p>${esc(note)}</p></div>
+        <div class="soft-box"><h3>DSE 高仿例句 · <span lang="en">${esc(phrase)}</span></h3><p class="example eng" lang="en">${esc(example)}</p></div>
+        ${session.guess ? `<p class="context">你的猜词记录：${esc(session.guess)}</p>` : ""}
+        <div class="grade">
+          <h3>刚刚能独立想起来吗？</h3>
+          <div class="row">
+            ${button("忘了，再练一次","grade","grade-again","again")}
+            ${button("有点吃力","grade","grade-hard","hard")}
+            ${button("想得出","grade","primary","good","check")}
+          </div>
+        </div>
+      ` : `
+        <p class="context">先${session.reverse ? "根据中文回想英文拼写" : "拆开前缀、词根、后缀猜词义"}，再揭晓验证。</p>
+        ${session.reverse ? `
+          <form id="spell-form">
+            <label class="field-label" for="spell-entry">英文拼写回想</label>
+            <div class="bar"><div class="field-wrap"><input class="field" id="spell-entry" lang="en" required autocomplete="off" spellcheck="false"></div><button class="btn secondary">检查</button></div>
+            <p class="${session.spell==="correct"?"success":"error"}" role="status">${score}</p>
+          </form>
+        ` : `
+          <label class="field-label" for="guess-entry">写下你的猜词推理（可选）</label>
+          <input class="field" id="guess-entry" maxlength="120" value="${esc(session.guess)}" placeholder="例如：前缀… + 词根… → 我猜意思是…" style="margin-bottom:12px">
+        `}
+        ${session.hint ? `<div class="soft-box"><h3>拆词线索提示</h3>${partHtml(parts, false)}</div>` : ""}
+        <div class="row">
+          ${!session.hint ? button("看拆词提示","hint","secondary") : ""}
+          ${button("揭晓答案与讲解","reveal","primary")}
+        </div>
+      `}
+    </article>
+  </div>`;
+}
+
+function showDrill() {
+  const item = CHALLENGES[drill.index];
+  main.innerHTML = `<div class="review-wrap">
+    ${heading("破词小挑战","先看例句和三色拆解线索自己推理词义，再翻牌核对。","DECODER CHALLENGE")}
+    <section class="panel">
+      <div class="spread">
+        <span class="tag">${item.level} · 第 ${drill.index + 1} / ${CHALLENGES.length} 题</span>
+        ${button("返回复习页","drill-end","secondary")}
+      </div>
+      <div class="word-title" lang="en" style="margin:12px 0 6px">${esc(item.word)}</div>
+      <p class="example eng" lang="en" style="margin-bottom:12px">${esc(item.sentence)}</p>
+      ${partHtml(item.parts, true)}
+      <p class="context">先在心里把左、中、右三部分的意思拼起来，猜猜这个词在句中的含义。</p>
+      ${drill.shown ? `
+        <div class="soft-box">
+          <p class="gloss" style="margin-bottom:6px">${esc(item.meaning)}</p>
+          <p>${esc(item.tip)}</p>
+        </div>
+        ${button(drill.index + 1 === CHALLENGES.length ? "完成全部挑战" : "下一题", drill.index + 1 === CHALLENGES.length ? "drill-end" : "drill-next", "primary")}
+      ` : button("核对答案与推理","drill-show","primary")}
+    </section>
+  </div>`;
+}
+
+/* --- 7.4 词汇摸底 --- */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startTest() {
+  const indices = shuffle(WORDS.map((_,i) => i)).slice(0, 12);
+  const questions = indices.map((idx, pos) => {
+    const type = pos < 9 ? "choice" : "type";
+    const others = shuffle(WORDS.map((_,j) => j).filter((j) => j !== idx)).slice(0, 3).map((j) => WORDS[j][3]);
+    return {
+      index: idx,
+      type,
+      sentence: WORDS[idx][7].replace(new RegExp(WORDS[idx][0], "ig"), "______"),
+      options: type === "choice" ? shuffle([WORDS[idx][3], ...others]) : null
+    };
+  });
+  quiz = {questions, pos:0, results:[]};
+  renderTest();
+}
+function submitTest(val) {
+  const q = quiz.questions[quiz.pos];
+  const input = String(val ?? "").trim();
+  const ok = q.type === "type" ? normal(input) === normal(WORDS[q.index][0]) : input === WORDS[q.index][3];
+  quiz.results.push([q.index, q.type, ok, input]);
+  if (++quiz.pos === quiz.questions.length) {
+    state.test = {date: day(), results: quiz.results};
+    quiz = null;
+    persist();
+  }
+  renderTest();
+}
+function renderTest() {
+  if (quiz) {
+    const q = quiz.questions[quiz.pos];
+    const w = WORDS[q.index];
+    main.innerHTML = `<div class="quiz-wrap">
+      ${heading("词汇摸底测验","共 12 题，检测语境认词与拼写回想能力。")}
+      <div class="spread review-meta"><b>第 ${quiz.pos + 1} / ${quiz.questions.length} 题</b><span>${q.type==="choice"?"语境选义":"中文提示拼写"}</span></div>
+      <div class="meter" style="margin-bottom:12px"><span style="width:${quiz.pos/quiz.questions.length*100}%"></span></div>
+      <section class="panel">
+        ${q.type === "choice" ? `
+          <div class="word-head"><h2 class="quiz-word" lang="en">${esc(w[0])}</h2>${button("听发音","audio","quiet",q.index,"sound")}</div>
+          <p class="example eng" lang="en">${esc(w[7])}</p>
+          <div class="responses">${q.options.map((ans, idx) => `<button type="button" class="option" data-act="test-choice" data-value="${esc(ans)}"><b>${"ABCD"[idx]}</b>${esc(ans)}</button>`).join("")}</div>
+        ` : `
+          <h2>根据中文提示填入英文单词</h2>
+          <p class="context">中文释义：<b>${esc(w[3])}</b>（提示：${w[5].map((p) => p[0]).join(" + ")}）</p>
+          <p class="example eng" lang="en">${esc(q.sentence)}</p>
+          <form id="test-type">
+            <label class="field-label" for="test-entry">英文单词</label>
+            <input class="field" id="test-entry" lang="en" required autocomplete="off" spellcheck="false">
+            <div class="row" style="margin-top:10px"><button class="btn primary" type="submit">提交答案</button></div>
+          </form>
+        `}
+        <div class="row" style="margin-top:10px">${button("跳过此题","test-skip","secondary")}${button("结束测试","test-cancel","secondary")}</div>
+      </section>
+    </div>`;
+    return;
+  }
+  if (state.test) {
+    const res = state.test.results;
+    const hit = res.filter((r) => r[2]).length;
+    const missed = res.filter((r) => !r[2]);
+    main.innerHTML = `<div class="quiz-wrap">
+      ${heading("摸底诊断报告","错题已标记，建议优先加入复习队列拆词巩固。")}
+      <section class="panel">
+        <span class="tag">${shortDate(state.test.date)}</span>
+        <h2 style="margin-top:10px">本次答对 ${hit} / ${res.length} 题（正确率 ${Math.round(hit/res.length*100)}%）</h2>
+        <p class="context">${hit >= 10 ? "词根词缀辨识度很稳，继续通过写作与口语巩固主动输出。" : "建议先练本次错词，重点观察前缀方向和词根核心义。"}</p>
+        <div class="row">
+          ${missed.length ? button(`练本次 ${missed.length} 个错词`,"test-missed","primary") : button("开始今日学习","daily","primary")}
+          ${button("重新摸底","test-start","secondary")}
+        </div>
+        <ul class="result-list" style="margin-top:14px">${res.map(([i, , ok, ans]) =>
+          `<li><span class="tag ${ok?"":"warn"}">${ok?"正确":"待练"}</span> <b lang="en">${esc(WORDS[i][0])}</b> · ${esc(WORDS[i][3])} ${ans && !ok ? `<small class="muted">（你的输入：${esc(ans)}）</small>` : ""}</li>`).join("")}</ul>
+      </section>
+    </div>`;
+    return;
+  }
+  main.innerHTML = `<div class="quiz-wrap">
+    ${heading("词汇摸底测验","12 道抽样题目，快速评估你对 DSE 高频词根词缀词的掌握度。","DIAGNOSTIC TEST")}
+    <section class="panel">
+      <div class="result-grid" style="margin-top:0">${stat("语境选义",9,"题")}${stat("拼写回想",3,"题")}${stat("预计用时",4,"分钟")}</div>
+      <p class="subhead">答错的单词会自动排入你的优先学习队列。</p>
+      ${button("开始 12 题摸底","test-start","primary","","test")}
+    </section>
+  </div>`;
+}
+
+/* --- 7.5 写作与口语输出 --- */
+function outputTargets(scene) {
+  const ids = sceneIds.get(scene) || [0, 1];
+  return ids.slice(0, 2);
+}
+function pickOutput(indices) {
+  if (indices.length) {
+    const scene = WORDS[indices[0]][4];
+    outputView = {...outputView, scene, targets: indices.slice(0, 3), feedback: ""};
+  }
+  setHash("output");
+}
+const outputKey = () => `${outputView.scene}:${outputView.targets.join(",")}`;
+function renderOutput() {
+  const {mode, scene} = outputView;
+  if (!outputView.targets.length) outputView.targets = outputTargets(scene);
+  const targets = outputView.targets;
+  const select = (sceneIds.get(scene) || []).filter((i) => !targets.includes(i));
+  const draft = state.drafts[outputKey()] ?? {};
+  const sceneName = sceneMap.get(scene)[1];
+
+  main.innerHTML = `${heading("写作与口语输出","结合手册强调的「词根词缀 + 造句」法，把被动认词变成主动表达。")}
+    <div class="two">
+      <section class="panel">
+        <div class="spread"><h2>目标输出词</h2><span class="tag">1–3 词 / 组</span></div>
+        <label class="field-label" for="output-scene" style="margin-top:8px">选择 DSE 话题场景</label>
+        <select class="select" id="output-scene">${selectScenes(scene, false)}</select>
+        <div class="chips" style="margin:12px 0">
+          ${targets.map((i) => `<span class="pill"><b lang="en">${esc(WORDS[i][0])}</b>
+            <button class="link" type="button" data-act="output-remove" data-value="${i}" aria-label="移除">×</button></span>`).join("")}
+        </div>
+        <label class="field-label" for="output-add">加入本场景其他词</label>
+        <select class="select" id="output-add"><option value="">选择一张词卡…</option>${select.map((i) =>
+          `<option value="${i}">${esc(WORDS[i][0])} · ${esc(WORDS[i][3])}</option>`).join("")}</select>
+        <div class="row" style="margin-top:10px">${button("随机换一组","output-next","secondary","","restart")}</div>
+        <details open><summary>查看目标词拆解与搭配</summary>
+          ${targets.map((i) => `<p style="margin-top:8px"><b lang="en">${esc(WORDS[i][0])}</b>（${esc(WORDS[i][3])}）<br><span class="small muted">搭配：<span lang="en">${esc(WORDS[i][8])}</span> · 拆词：${WORDS[i][5].map((p)=>p[0]).join(" + ")}</span></p>`).join("")}
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          ${button("写作造句","output-mode",mode==="write"?"primary":"secondary","write","pen")}
+          ${button("口语 45 秒","output-mode",mode==="speak"?"primary":"secondary","speak","mic")}
+        </div>
+        <p class="context" style="margin-top:12px">围绕「<b>${esc(sceneName)}</b>」主题，用上左侧目标词写出或说出你的观点与理由。</p>
+        ${mode === "write" ? `
+          <label class="field-label" for="writing">写 1–3 句英文</label>
+          <textarea id="writing" placeholder="例如：To promote sustainable development, the government should..." lang="en">${esc(draft.w)}</textarea>
+          <div class="row" style="margin:8px 0">${button("检测目标词","writing-check","secondary")}</div>
+          <p id="output-feedback" class="small muted" aria-live="polite">${esc(outputView.feedback)}</p>
+          <label class="check"><input type="checkbox" id="writing-confirm">我已核对词性、后缀拼写与固定搭配。</label>
+          ${button("打卡记录写作已用","writing-save","primary")}
+        ` : `
+          <p class="small muted">倒计时 45 秒，尝试脱稿说出观点 + 1 个具体例子。</p>
+          <p class="timer" id="timer">0:45</p>
+          <div class="row" style="margin-bottom:10px">${button("开始 45 秒计时","timer","secondary","","clock")}</div>
+          <label class="field-label" for="speaking-note">口语关键词提纲（可选）</label>
+          <textarea id="speaking-note" placeholder="Point → Reason → Example" lang="en">${esc(draft.s)}</textarea>
+          <fieldset style="border:0;padding:0;margin:8px 0"><legend class="field-label">勾选刚才说出的词</legend>
+            ${targets.map((i) => `<label class="check"><input type="checkbox" class="spoken-word" value="${i}"><span lang="en">${esc(WORDS[i][0])}</span></label>`).join("")}
+          </fieldset>
+          <label class="check"><input type="checkbox" id="speaking-confirm">我已开口完整表达并用上了所选词汇。</label>
+          ${button("打卡记录口语已用","speaking-save","primary")}
+        `}
+        <details><summary>参考高仿例句</summary>
+          ${targets.map((i) => `<p class="example eng" lang="en">• ${esc(WORDS[i][7])}</p>`).join("")}
+        </details>
+      </section>
+    </div>`;
+}
+function writeMatch() {
+  const txt = normal(el("#writing").value);
+  const matched = outputView.targets.filter((i) => {
+    const base = normal(WORDS[i][0]);
+    return txt.includes(base) || (base.length > 4 && txt.includes(base.slice(0, -1)));
+  });
+  const msg = matched.length ? `已检测到：${matched.map((i) => WORDS[i][0]).join("、")}。` : "暂未检测到目标词，请检查拼写。";
+  outputView.feedback = msg;
+  el("#output-feedback").textContent = msg;
+  return matched;
+}
+function saveUse(kind) {
+  const isW = kind === "w";
+  if (!el(isW ? "#writing-confirm" : "#speaking-confirm").checked) {
+    toast("请先完成练习并勾选自查确认框。"); return;
+  }
+  const hits = isW ? writeMatch() : [...main.querySelectorAll(".spoken-word:checked")].map((e) => +e.value);
+  if (!hits.length) { toast(isW ? "请在句子中包含至少一个目标词。" : "请勾选你说出的目标词。"); return; }
+  for (const i of hits) state.output[i] = {...state.output[i], [kind]: day()};
+  persist();
+  renderOutput();
+  toast(`太棒了！已记录 ${hits.length} 个词的${isW ? "写作" : "口语"}输出。`);
+}
+function startTimer() {
+  clearInterval(take.timer);
+  const end = Date.now() + 45000;
+  const tick = () => {
+    const t = el("#timer");
+    if (!t) { clearInterval(take.timer); return; }
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    t.textContent = `0:${String(left).padStart(2,"0")}`;
+    if (!left) { clearInterval(take.timer); toast("45 秒时间到！"); }
+  };
+  tick();
+  take.timer = setInterval(tick, 250);
+}
+
+/* --- 7.6 复习计划与备份 --- */
+function renderPlan() {
+  const info = planInfo();
+  const now = day();
+  main.innerHTML = `${heading("我的复习计划","参考《词根词缀完全手册》6 周（42 天）或 70 天节奏，自动分配每日新词量。")}
+    <div class="two">
+      <section class="panel">
+        <h2>设定目标日期</h2>
+        <p class="subhead">支持一键套用手册推荐的 42 天强化节奏或 70 天常规节奏。</p>
+        <form id="plan-form">
+          <div class="form-grid">
+            <label><span class="field-label">考试 / 目标日期</span><input class="field" type="date" id="deadline" min="${dateKey(now)}" value="${dateKey(state.plan.deadline)}" required></label>
+            <label><span class="field-label">考前纯复习天数</span><input class="field" type="number" id="reserve" min="0" max="60" value="${state.plan.reserve}" required></label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn primary" type="submit">保存计划</button>
+            ${button("42 天冲刺","plan-preset","secondary",42)}
+            ${button("70 天稳步","plan-preset","secondary",70)}
+          </div>
+          <p class="error" id="plan-error" role="status"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>每日学习指标</h2>
+        <div class="schedule-row"><span>每日建议新词</span><strong>${info.late ? "需延后日期" : `${info.target} 张`}</strong></div>
+        <div class="schedule-row"><span>今日到期 / 已复习</span><strong>${dueIds().length} / ${reviewedToday()} 张</strong></div>
+        <div class="schedule-row"><span>首轮完成日期</span><strong>${shortDate(info.studyEnd)}</strong></div>
+        <div class="row" style="margin-top:12px">${button("开始今日学习","daily","primary")}</div>
+      </section>
+    </div>
+    <section class="panel stack">
+      <h2>学习进度备份与恢复</h2>
+      <p class="subhead">所有进度保存在浏览器本地，更换设备时可导出 JSON 文件备份。</p>
+      <div class="row">
+        ${button("导出进度 JSON","backup","secondary")}
+        <label class="btn secondary" for="restore">选择备份文件</label>
+        <input class="field" type="file" id="restore" accept=".json,application/json" style="width:min(100%,220px)">
+        ${button("恢复进度","restore","secondary")}
+      </div>
+    </section>`;
+}
+function submitPlan() {
+  const deadline = Math.floor(Date.parse(el("#deadline").value + "T00:00:00Z") / dayLength);
+  const reserve = Number(el("#reserve").value);
+  if (!Number.isInteger(deadline) || deadline < day() || reserve < 0 || reserve > 60) {
+    el("#plan-error").textContent = "请输入有效的未来日期与复习天数。"; return;
+  }
+  state.plan = {deadline, reserve};
+  persist();
+  renderPlan();
+  toast("复习计划已更新。");
+}
+function backup() {
+  const blob = new Blob([JSON.stringify({format:storeKey, state})], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "DSE-etymology-progress.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function restore() {
+  const file = el("#restore").files[0];
+  if (!file) { toast("请先选择备份文件。"); return; }
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (parsed.format !== storeKey || !parsed.state?.cards) throw new Error();
+    state = {...empty(), ...parsed.state};
+    persist(); render(); toast("学习进度已成功恢复！");
+  } catch { toast("文件格式不正确，无法恢复。"); }
+}
+
+/* ==========================================================================
+   8. 全局事件分发
+   ========================================================================== */
+const actions = {
+  audio: (i) => speakText(WORDS[+i][0], false),
+  slow: (i) => speakText(WORDS[+i][0], true),
+  daily,
+  due: () => begin(dueIds().slice(0, 25), "due"),
+  new: () => begin(newIds().slice(0, Math.min(25, planInfo().next)), "new"),
+  "test-start": startTest,
+  "test-choice": submitTest,
+  "test-skip": () => submitTest(""),
+  "test-cancel": () => { quiz = null; renderTest(); },
+  "test-missed": () => begin(state.test.results.filter((r) => !r[2]).map((r) => r[0]), "spot"),
+  "session-end": () => { session = null; drill = null; renderStudy(); },
+  hint: () => { session.hint = true; renderStudy(); },
+  reveal: () => { session.reveal = true; renderStudy(); },
+  grade,
+  "word-open": (i) => openWordSheet(+i),
+  "study-filter": () => {
+    const ids = filterWords();
+    if (!ids.length) { toast("当前筛选下没有词卡。"); return; }
+    begin(ids.slice(wordFilter.page * 25, (wordFilter.page + 1) * 25), "spot");
+  },
+  "word-pages": (v) => { wordFilter.page += +v; updateWords(); el("#word-list").scrollIntoView({block:"start"}); },
+  "drill-start": () => { drill = {index:0, shown:false}; setHash("study"); },
+  "drill-show": () => { drill.shown = true; showDrill(); },
+  "drill-next": () => { drill = {index:drill.index + 1, shown:false}; showDrill(); },
+  "drill-end": () => { drill = null; renderStudy(); },
+  "plan-preset": (v) => { el("#deadline").value = dateKey(day() + Number(v) - 1); el("#reserve").value = 7; submitPlan(); },
+  "output-session": () => pickOutput([...session.seen]),
+  "output-mode": (v) => { clearInterval(take.timer); outputView = {...outputView, mode:v, feedback:""}; renderOutput(); },
+  "output-remove": (v) => {
+    if (outputView.targets.length <= 1) { toast("至少保留 1 个目标词。"); return; }
+    outputView.targets = outputView.targets.filter((i) => i !== +v); renderOutput();
+  },
+  "output-next": () => {
+    const ids = sceneIds.get(outputView.scene) || [];
+    const pool = ids.filter((i) => !outputView.targets.includes(i));
+    outputView.targets = (pool.length ? shuffle(pool) : shuffle(ids)).slice(0, 2);
+    outputView.feedback = ""; renderOutput();
+  },
+  "writing-check": writeMatch,
+  "writing-save": () => saveUse("w"),
+  "speaking-save": () => saveUse("s"),
+  timer: startTimer,
+  backup,
+  restore
+};
+
+main.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  if (btn.dataset.act === "inspect-part") { showPartDetail(btn); return; }
+  if (btn.dataset.act === "close-part-inspector") {
+    const box = btn.closest(".part-inspector");
+    if (box) box.hidden = true;
+    btn.closest(".card, .panel")?.querySelectorAll(".part.active").forEach((b) => b.classList.remove("active"));
+    return;
+  }
+  actions[btn.dataset.act]?.(btn.dataset.value);
+});
+
+main.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (e.target.id === "test-type") submitTest(el("#test-entry").value);
+  if (e.target.id === "plan-form") submitPlan();
+  if (e.target.id === "spell-form") {
+    const input = el("#spell-entry").value;
+    const match = normal(input) === normal(WORDS[session.queue[session.pos]][0]);
+    session.spell = match ? "correct" : "wrong";
+    renderStudy();
+    el("#spell-entry").value = input;
+  }
+});
+
+main.addEventListener("input", (e) => {
+  const f = e.target;
+  if (f.id === "word-search") { wordFilter.q = f.value; wordFilter.page = 0; updateWords(); }
+  if (f.id === "guess-entry") session.guess = f.value;
+  if (f.id === "writing" || f.id === "speaking-note") {
+    const k = outputKey();
+    state.drafts[k] = {...state.drafts[k], [f.id === "writing" ? "w" : "s"]: f.value.slice(0, 8000)};
+    persist();
+  }
+});
+
+main.addEventListener("change", (e) => {
+  const f = e.target;
+  if (f.id === "word-scene") { wordFilter.scene = +f.value; wordFilter.page = 0; updateWords(); }
+  if (f.id === "word-status") { wordFilter.status = f.value; wordFilter.page = 0; updateWords(); }
+  if (f.id === "output-scene") {
+    clearInterval(take.timer);
+    outputView = {...outputView, scene: +f.value, targets: outputTargets(+f.value), feedback: ""};
+    renderOutput();
+  }
+  if (f.id === "output-add" && f.value !== "") {
+    const i = +f.value;
+    outputView.targets = outputView.targets.length < 3 ? [...outputView.targets, i] : [...outputView.targets.slice(0, 2), i];
+    renderOutput();
+  }
+});
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
